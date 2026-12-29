@@ -214,7 +214,7 @@ _GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
     ("PT_SAOPAULO", "PT", "Brazil / Portugal", "Sao Paulo", "Portugues", "pt", "BRL", "br"),
     ("RU_STPETERSBURG", "RU", "Russia / CIS", "St. Petersburg", "Russian", "ru", "RUB", "ru"),
     ("AR_DUBAI", "AR", "Middle East / Gulf", "Dubai", "Arabic", "ar", "AED", "ae"),
-    ("HI_MUMBAI", "HI", "India / South Asia", "Mumbai", "Hindi", "hi", "INR", "in"),
+    ("HI_MUMBAI", "HI", "India / South Asia", "Mumbai", "English", "en", "INR", "in"),
     ("AU_SYDNEY", "AU", "Australia", "Sydney", "English", "en", "AUD", "au"),
     ("NZ_AUCKLAND", "NZ", "New Zealand", "Auckland", "English", "en", "NZD", "nz"),
     ("IT_ROME", "IT", "Italy", "Rome", "Italiano", "it", "EUR", "it"),
