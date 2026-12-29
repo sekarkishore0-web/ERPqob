@@ -10,7 +10,7 @@ import {
   BarChart3, Upload, FileCheck,
   Box, Ruler, Layers,
   PenTool, FolderOpen, ClipboardList,
-  Sun, Moon, Monitor,
+  Sun, Moon,
 } from 'lucide-react';
 import { Button, Input, Logo, LogoWithText, CountryFlag } from '@/shared/ui';
 import { readRememberChoice, saveRememberChoice, useAuthStore } from '@/stores/useAuthStore';
@@ -32,15 +32,15 @@ import { SUPPORTED_LANGUAGES } from '@/app/i18n';
 import { sortLanguagesByName } from '@/shared/lib/languageOrder';
 import { useThemeStore } from '@/stores/useThemeStore';
 
-/* Segmented theme switch (Light / Dark / System) for the login page. */
+/* Segmented theme switch (Light / Dark) for the login page. */
 function ThemeSwitch() {
   const { t } = useTranslation();
   const theme = useThemeStore((s) => s.theme);
+  const resolved = useThemeStore((s) => s.resolved);
   const setTheme = useThemeStore((s) => s.setTheme);
   const opts = [
     { mode: 'light' as const, icon: Sun, label: t('theme.light', { defaultValue: 'Light' }) },
     { mode: 'dark' as const, icon: Moon, label: t('theme.dark', { defaultValue: 'Dark' }) },
-    { mode: 'system' as const, icon: Monitor, label: t('theme.system', { defaultValue: 'System' }) },
   ];
   return (
     <div
@@ -49,7 +49,7 @@ function ThemeSwitch() {
       className="flex items-center gap-0.5 rounded-xl border border-border-light bg-surface-elevated/85 backdrop-blur-sm p-0.5 shadow-sm"
     >
       {opts.map(({ mode, icon: Icon, label }) => {
-        const active = theme === mode;
+        const active = theme === mode || (theme === 'system' && resolved === mode);
         return (
           <button
             key={mode}
