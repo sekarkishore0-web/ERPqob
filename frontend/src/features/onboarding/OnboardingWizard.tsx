@@ -349,11 +349,11 @@ const LANG_TO_REGION: Record<string, string> = {
 
 const LANG_TO_DEMO: Record<string, string> = {
   de: 'residential-berlin',
-  en: 'medical-us',
+  en: 'govt-building-delhi',
   fr: 'school-paris',
   ar: 'warehouse-dubai',
 };
-const DEFAULT_DEMO = 'office-london';
+const DEFAULT_DEMO = 'govt-building-delhi';
 
 // ── CWICR Database definitions ──────────────────────────────────────────────
 
