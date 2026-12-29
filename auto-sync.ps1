@@ -68,11 +68,12 @@ while ($true) {
 
     try {
         # Update only the configured branch's remote-tracking ref.
+        $fetchRefspec = "+refs/heads/" + $Branch + ":" + $trackingRef
         Invoke-Git -GitArgs @(
             "fetch",
             "--prune",
             $Remote,
-            "+refs/heads/\${Branch}:$trackingRef"
+            $fetchRefspec
         )
 
         # Never overwrite local edits, staged changes, or untracked files.
