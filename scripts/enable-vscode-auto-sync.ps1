@@ -26,7 +26,7 @@ $task = [ordered]@{
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        '\${workspaceFolder}\auto-sync.ps1'
+        '${workspaceFolder}\auto-sync.ps1'
     )
     runOptions = @{
         runOn = "folderOpen"
