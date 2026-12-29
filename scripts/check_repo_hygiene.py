@@ -136,10 +136,10 @@ DENY_PATTERNS = [
     # name three suffixes somebody had thought of, so a .env.staging or a
     # prod.env copied off a server was ordinary tracked source in a public
     # repository. The shape is matched instead of the list. The negative
-    # lookahead keeps the tracked .env.example templates, which is the whole
+    # lookahead keeps the tracked *.env.example templates, which is the whole
     # point of shipping them.
     r"(^|/)[^/]*\.env$",
-    r"(^|/)[^/]*\.env\.(?!example$)[^/]+$",
+    r"(^|/)[^/]*\.env\.(?!(?:[^/]+\.)?example$)[^/]+$",
     # Two files the running application writes: the generated demo passwords
     # from app/main.py _persist_demo_credentials, and the persisted JWT signing
     # secret from app/config.py. Both default to a directory outside the

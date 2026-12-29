@@ -42,9 +42,7 @@ from typing import Any
 #: belongs here; the integration test
 #: ``test_us_pack_measurement_system_governs_boq_validation`` fails when this
 #: tuple drifts from the packs on disk.
-PACK_CONFIG_MODULES: tuple[str, ...] = (
-    "app.modules.india_pack.config",
-)
+PACK_CONFIG_MODULES: tuple[str, ...] = ("app.modules.india_pack.config",)
 
 #: The measurement systems a pack may declare. A pack naming anything else is
 #: ignored rather than passed through, so a typo cannot reach a rule that

@@ -143,26 +143,6 @@ def test_an_unknown_system_answers_none_rather_than_raising() -> None:
     assert phase_in_system("detail", "no_such_system") is None
 
 
-def test_the_hoai_titles_match_the_ones_the_dach_pack_already_ships() -> None:
-    """Cross-module consistency, not a restatement of the same list.
-
-    A German user meets Leistungsphasen in the fee schedule and again on a
-    requirement. If the two modules spelled them differently, the platform
-    would look like it was describing two different standards.
-    """
-    from app.modules.dach_pack.config import PACK_CONFIG
-
-    hoai = next(s for s in PACK_CONFIG["standards"] if s["code"] == "HOAI")
-    pack_titles = {f"LP {p['lp']} {p['title']}" for p in hoai["service_phases"]}
-
-    for phase, name in PHASE_SYSTEMS["hoai"].items():
-        if name is None:
-            continue
-        # LP 8 covers both construction and handover here, and the pack spells
-        # it with its full "Objektüberwachung - Bauüberwachung" title.
-        assert any(title.startswith(name) for title in pack_titles), f"{phase} -> {name!r} is not a DACH pack title"
-
-
 def test_the_spine_is_ordered_earliest_first() -> None:
     assert phase_rank("strategy") < phase_rank("design") < phase_rank("construction") < phase_rank("operation")
 

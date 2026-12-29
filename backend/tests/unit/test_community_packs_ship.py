@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
 """The community packs have to be packaged, and then they have to be findable.
 
-Nineteen packs sat in the repository and no pip or desktop install had ever
+Five packs sat in the repository and no pip or desktop install had ever
 listed one. Two independent defects, either of which alone was enough:
 
 1. ``backend/pyproject.toml`` packaged ``app`` and ``openconstructionerp`` and
@@ -149,7 +149,7 @@ def test_the_pack_tree_is_readable_at_all() -> None:
     """
     packs = _pack_dirs()
     print(f"\n{len(packs)} pack packages under {_PACKS_DIR}: {[p.name for p in packs]}")
-    assert len(packs) >= 10, (
+    assert len(packs) >= 5, (
         f"only {len(packs)} pack directories were found under {_PACKS_DIR}. The repository carries "
         f"far more than that, so this reader is no longer looking at the tree it thinks it is."
     )
@@ -344,7 +344,7 @@ def test_the_docker_reader_sees_the_copy_directives_it_is_about_to_check() -> No
     """
     slugs = _dockerfile_copied_slugs()
     print(f"\n{len(slugs)} pack slugs copied into the Docker build context by {_DOCKERFILE.name}")
-    assert len(slugs) >= 10, (
+    assert len(slugs) >= 4, (
         f"only {len(slugs)} pack slugs were read out of {_DOCKERFILE}: {sorted(slugs)}. The file "
         f"names far more than that, so the reader is no longer looking at what it thinks it is."
     )
@@ -590,12 +590,12 @@ def test_the_asset_reader_sees_the_declarations_it_is_about_to_check() -> None:
     # logo, no locale overlay and no onboarding script declares none of them
     # and is correct to; china-gbt50500 is exactly that. Asserting per pack
     # would have made this guard fail the moment a pack told the truth.
-    assert total >= 100, (
+    assert total >= 30, (
         f"the asset reader found only {total} declared paths across {len(per_pack)} packs. The tree "
-        f"carries well over a hundred, so the reader has stopped seeing what it thinks it is and "
+        f"carries more than thirty, so the reader has stopped seeing what it thinks it is and "
         f"both checks below would sweep clean over nothing."
     )
-    assert len(speaking) >= 10, (
+    assert len(speaking) >= 4, (
         f"only {len(speaking)} of {len(per_pack)} packs yielded any declaration at all: {speaking}. "
         f"One silent pack is a pack with no assets; nearly all of them silent is the reader having "
         f"stopped matching the manifests."

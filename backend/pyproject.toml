@@ -602,11 +602,9 @@ artifacts = ["app/scripts/flagship_assets/site_photos/*.jpg"]
 # pack deprecated in favour of its successors, must not go out in the
 # community wheel; listing the tree would ship whichever pack lands in it
 # next, which is the wrong direction to fail in. Held back deliberately:
-# ``aus-nzs`` (carries DEPRECATED.txt, superseded by ``aus`` and ``nzs``),
-# ``batimatech-ca`` and ``bimhessen-de`` (partnership agreement stated in
-# their licence sections), and ``doker-formwork`` (licence section is plain
-# AGPL, but the pack carries a named third party's logo, partner name and
-# URL, and a PyPI release cannot be taken back).
+# ``doker-formwork`` (licence section is plain AGPL, but the pack carries a
+# named third party's logo, partner name and URL, and a PyPI release cannot
+# be taken back).
 #
 # ``src`` only, not the pack root: the runtime reads the manifest, the locale
 # JSON and the assets under ``src/openconstructionerp_*``, and never the pack
@@ -621,7 +619,7 @@ artifacts = ["app/scripts/flagship_assets/site_photos/*.jpg"]
 # from, and excluding those caches is a side effect of that choice, not a rule
 # being applied. Nothing here filters gitignored bytes that land INSIDE
 # ``src`` - ``__pycache__`` collects right next to the manifest, and untracked
-# ``.pyc`` files were observed under these forty paths. No count is recorded
+# ``.pyc`` files were observed under these four paths. No count is recorded
 # because a count is a snapshot of a cache that every Python run in the tree
 # changes. What is or is not in the built archive as a result has not been
 # measured; the wheel-inspection step in .github/workflows/pypi-publish.yml is
@@ -632,59 +630,10 @@ artifacts = ["app/scripts/flagship_assets/site_photos/*.jpg"]
 # of it to check that every file those packs' manifests name is a file they
 # actually carry and commit. Add a pack here and it comes under both.
 #
-# A pack derived from another one (``turkey-tr-mep`` from ``turkey-tr``) builds
-# its manifest from its parent's when it is loaded, and finds the parent in the
-# directory next to its own. It ships only together with that parent, at the
-# same ``packs/<slug>/src`` layout, or discovery skips it. No ordering is
-# involved: each manifest is loaded by file and the derived one loads its
-# parent itself. backend/tests/unit/test_a_derived_pack_ships_with_its_parent.py
-# holds this map, the Dockerfile and the desktop spec to that, and loads the
-# derived manifest from a copy of the shipped layout in a clean interpreter.
-"../packs/aus/src" = "packs/aus/src"
-"../packs/austria-at/src" = "packs/austria-at/src"
-"../packs/belgium-be/src" = "packs/belgium-be/src"
-"../packs/brazil-sinapi/src" = "packs/brazil-sinapi/src"
-"../packs/canada-ca/src" = "packs/canada-ca/src"
-"../packs/china-gbt50500/src" = "packs/china-gbt50500/src"
-"../packs/croatia-hr/src" = "packs/croatia-hr/src"
-"../packs/czechia-cz/src" = "packs/czechia-cz/src"
-"../packs/denmark-dk/src" = "packs/denmark-dk/src"
-"../packs/france-fr/src" = "packs/france-fr/src"
-"../packs/germany-de/src" = "packs/germany-de/src"
-"../packs/greece-gr/src" = "packs/greece-gr/src"
-"../packs/hungary-hu/src" = "packs/hungary-hu/src"
 "../packs/india-cpwd/src" = "packs/india-cpwd/src"
-"../packs/indonesia-id/src" = "packs/indonesia-id/src"
-"../packs/ireland-ie/src" = "packs/ireland-ie/src"
-"../packs/italy-it/src" = "packs/italy-it/src"
-"../packs/japan-jp/src" = "packs/japan-jp/src"
-"../packs/korea-kr/src" = "packs/korea-kr/src"
-"../packs/mexico-mx/src" = "packs/mexico-mx/src"
 "../packs/modular-prefab/src" = "packs/modular-prefab/src"
-"../packs/netherlands-nl/src" = "packs/netherlands-nl/src"
-"../packs/nigeria-ng/src" = "packs/nigeria-ng/src"
-"../packs/norway-no/src" = "packs/norway-no/src"
-"../packs/nzs/src" = "packs/nzs/src"
-"../packs/poland-pl/src" = "packs/poland-pl/src"
-"../packs/portugal-pt/src" = "packs/portugal-pt/src"
 "../packs/renewables-epc/src" = "packs/renewables-epc/src"
 "../packs/retail-grocery-dach/src" = "packs/retail-grocery-dach/src"
-"../packs/romania-ro/src" = "packs/romania-ro/src"
-"../packs/russia-gesn/src" = "packs/russia-gesn/src"
-"../packs/saudi-vision2030/src" = "packs/saudi-vision2030/src"
-"../packs/singapore-sg/src" = "packs/singapore-sg/src"
-"../packs/south-africa/src" = "packs/south-africa/src"
-"../packs/spain-es/src" = "packs/spain-es/src"
-"../packs/sweden-se/src" = "packs/sweden-se/src"
-"../packs/switzerland-ch/src" = "packs/switzerland-ch/src"
-"../packs/turkey-tr/src" = "packs/turkey-tr/src"
-"../packs/turkey-tr-mep/src" = "packs/turkey-tr-mep/src"
-"../packs/uae-ae/src" = "packs/uae-ae/src"
-"../packs/uk-jct/src" = "packs/uk-jct/src"
-"../packs/ukraine-ua/src" = "packs/ukraine-ua/src"
-"../packs/us-california/src" = "packs/us-california/src"
-"../packs/us-costdata/src" = "packs/us-costdata/src"
-"../packs/us-texas/src" = "packs/us-texas/src"
 
 # Editable installs (uv pip install -e ./backend, pip install -e .) do NOT
 # need the bundled frontend - Vite's dev server serves the UI on :5173

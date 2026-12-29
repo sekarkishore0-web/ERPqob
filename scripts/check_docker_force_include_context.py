@@ -28,16 +28,13 @@ Direction matters, both ways
 ----------------------------
 A map entry with no COPY is the failure above: the image does not build.
 
-A COPY with no map entry is quieter and worse. Four packs in this repo are
-deliberately held out of the community wheel, and out of these images with
-it: ``aus-nzs`` (deprecated, superseded by ``aus`` and ``nzs``),
-``batimatech-ca`` and ``bimhessen-de`` (partnership agreements stated in their
-licence sections), and ``doker-formwork`` (its licence section is plain AGPL,
-but it carries a named third party's logo, partner name and URL). A COPY that
-puts one of those into the build context bakes it into that image layer
-permanently, because deleting a file in a later layer does not remove it from
-the layer that added it, and these images go to ghcr.io publicly. Nothing
-would fail. The image would build, pass its healthcheck and ship.
+A COPY with no map entry is quieter and worse. ``doker-formwork`` is
+deliberately held out of the community wheel, and out of these images, because
+it carries a named third party's logo, partner name and URL. A COPY that puts
+it into the build context bakes it into that image layer permanently, because
+deleting a file in a later layer does not remove it from the layer that added
+it, and these images go to ghcr.io publicly. Nothing would fail. The image
+would build, pass its healthcheck and ship.
 
 Those four are not written down here. Set equality against the map already
 excludes them, and backend/tests/unit/test_community_packs_ship.py already
@@ -231,10 +228,10 @@ def _map_line_adder(slug: str):
     return edit
 
 
-# A pack that really is in the tree and really is absent from the map, so
+# A pack that really is in the tree and deliberately absent from the map, so
 # adding it to one file at a time isolates one direction at a time without
 # also tripping the does-it-exist rule.
-HELD_BACK = "aus-nzs"
+HELD_BACK = "doker-formwork"
 
 
 def _line_adder(line: str):

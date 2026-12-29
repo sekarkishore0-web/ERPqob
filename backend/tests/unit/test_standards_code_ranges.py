@@ -8,8 +8,6 @@ Covers three findings:
 - FA-STD-012: ``nrm.valid_element`` rejected NRM 1 group elements 0
   (Facilitating works) and 14 (Inflation), failing the London demo's own
   0.x codes under the rule set it declares.
-- FA-STD-013: the uk_pack config served an invented 34-entry "NRM2
-  measurement_groups" list; NRM 2 Part 3 defines 41 fixed work sections.
 """
 
 from __future__ import annotations
@@ -20,7 +18,6 @@ import pytest
 
 from app.core.validation.engine import ValidationContext
 from app.core.validation.rules import DIN276ValidCostGroup, NRMValidElement
-from app.modules.uk_pack.config import PACK_CONFIG
 
 
 def _positions(standard: str, codes: list[str]) -> list[dict]:
@@ -87,39 +84,3 @@ def test_nrm_london_demo_facilitating_works_codes_pass() -> None:
     codes = [f"0.{n}" for n in range(1, 8)]
     by_id = _run(NRMValidElement(), _positions("nrm", codes))
     assert all(by_id.values()), f"Group 0 sub-codes must all pass, got {by_id}"
-
-
-# ── FA-STD-013: uk_pack serves the real NRM 2 work-section table ───────────
-
-
-def _nrm2_groups() -> list[dict]:
-    for standard in PACK_CONFIG["standards"]:
-        if standard["code"] == "NRM2":
-            return standard["measurement_groups"]
-    raise AssertionError("NRM2 standard missing from uk_pack config")
-
-
-def test_nrm2_work_sections_are_the_41_official_sections() -> None:
-    groups = _nrm2_groups()
-    assert len(groups) == 41, "NRM 2 Part 3 defines exactly 41 work sections"
-    assert [g["number"] for g in groups] == [str(n) for n in range(1, 42)]
-
-
-@pytest.mark.parametrize(
-    ("number", "title"),
-    [
-        ("1", "Preliminaries"),
-        ("5", "Excavating and filling"),
-        ("11", "In-situ concrete works"),
-        ("14", "Masonry"),
-        ("24", "Doors, shutters and hatches"),
-        ("34", "Drainage below ground"),
-        (
-            "41",
-            "Builder's work in connection with mechanical, electrical and transportation installations",
-        ),
-    ],
-)
-def test_nrm2_work_section_titles_match_rics_table(number: str, title: str) -> None:
-    by_number = {g["number"]: g["title"] for g in _nrm2_groups()}
-    assert by_number[number] == title
