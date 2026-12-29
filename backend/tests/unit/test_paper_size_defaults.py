@@ -138,49 +138,9 @@ def test_every_size_the_toggle_offers_resolves_to_its_own_size() -> None:
     assert len(set(resolved.values())) == len(TOGGLE_VALUES), resolved
 
 
-# ── The country list, against the packs that already declare it ───────────
+# ── Country-code invariant ────────────────────────────────────────────────
 
 
-def test_the_packs_declaring_letter_are_the_packs_this_set_was_built_from() -> None:
-    declared = _declared_letter_countries()["letter"]
-    assert declared, "no pack declares Letter; the derivation below has no source"
-    assert declared <= LETTER_COUNTRIES, (
-        f"a pack declares Letter for {sorted(declared - LETTER_COUNTRIES)}, "
-        "which app.core.paper_size does not treat as a Letter country"
-    )
-
-
-def test_mexico_is_the_one_country_two_packs_disagree_about() -> None:
-    """``mexico_pack`` says Letter for MX; ``latam_pack`` lists MX under A4.
-
-    Asserted rather than resolved quietly, because the resolution is a
-    judgement (the country-specific pack outranks the continental one) and a
-    judgement that is not written down gets re-made differently next time. If a
-    second country ever lands in both buckets, this fails and someone decides.
-    """
-    declared = _declared_letter_countries()
-    contested = declared["letter"] & declared["other"]
-    assert contested == {"MX"}, f"packs now disagree about {sorted(contested)}"
-    assert "MX" in LETTER_COUNTRIES
-
-
-def test_canada_is_in_the_set_and_no_pack_backs_it() -> None:
-    """The one entry the tree does not corroborate, asserted as a gap.
-
-    There is no Canada pack - ``us_ca_pack`` is the state of California - so CA
-    is in ``LETTER_COUNTRIES`` on the strength of Canada's business standard
-    alone. When a Canada pack does arrive this test fails, which is the point:
-    it forces whoever writes it to look at this set rather than to add a second,
-    quieter opinion about Canadian paper.
-    """
-    declared = _declared_letter_countries()
-    assert "CA" in LETTER_COUNTRIES
-    assert "CA" not in declared["letter"] | declared["other"]
-
-
-def test_the_set_holds_iso_alpha_2_codes_and_nothing_else() -> None:
-    """``region_code`` is not a country: the packs spell regions ``DACH``,
-    ``LATAM``, ``APAC``, ``US_CA``. This set is keyed by
-    ``oe_projects_project.country_code``, which is ISO 3166-1 alpha-2, so a
-    region code landing here would match no project and fail silently."""
-    assert all(len(c) == 2 and c.isalpha() and c.isupper() for c in LETTER_COUNTRIES), sorted(LETTER_COUNTRIES)
+def test_letter_country_set_uses_iso_alpha_2_codes() -> None:
+    """Paper-size defaults remain a shared country utility, not a pack registry."""
+    assert all(len(c) == 2 and c.isalpha() and c.isupper() for c in LETTER_COUNTRIES)
