@@ -86,7 +86,7 @@ export const COUNTRY_PACKS: CountryPack[] = [
     labelKey: 'onboarding.pack_in',
     labelDefault: 'India',
     flagId: 'in',
-    locale: 'hi',
+    locale: 'en',
     region: 'HI_MUMBAI',
     demoId: 'govt-building-delhi',
     classification: 'CWICR',
