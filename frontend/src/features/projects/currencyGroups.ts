@@ -78,36 +78,7 @@ export interface CountryDefault {
 }
 
 export const COUNTRY_DEFAULTS: Readonly<Record<string, CountryDefault>> = {
-  de: { region: 'DACH', currency: 'EUR' },
-  at: { region: 'DACH', currency: 'EUR' },
-  ch: { region: 'DACH', currency: 'CHF' },
-  gb: { region: 'UK', currency: 'GBP' },
-  ie: { region: 'Ireland', currency: 'EUR' },
-  fr: { region: 'France', currency: 'EUR' },
-  es: { region: 'Spain', currency: 'EUR' },
-  it: { region: 'Italy', currency: 'EUR' },
-  nl: { region: 'Netherlands', currency: 'EUR' },
-  pl: { region: 'Poland', currency: 'PLN' },
-  cz: { region: 'Czech', currency: 'CZK' },
-  // Croatia replaced the kuna with the euro on 2023-01-01, so HRK is not
-  // offered for a new project at all. A project saved in HRK before then
-  // still shows its code; the picker renders an unlisted code as custom.
-  hr: { region: 'Croatia', currency: 'EUR' },
-  tr: { region: 'Turkey', currency: 'TRY' },
-  ru: { region: 'Russia', currency: 'RUB' },
-  us: { region: 'US', currency: 'USD' },
-  ca: { region: 'Canada', currency: 'CAD' },
-  br: { region: 'Brazil', currency: 'BRL' },
-  mx: { region: 'Mexico', currency: 'MXN' },
-  cn: { region: 'China', currency: 'CNY' },
-  jp: { region: 'Japan', currency: 'JPY' },
-  kr: { region: 'Korea', currency: 'KRW' },
   in: { region: 'India', currency: 'INR' },
-  ae: { region: 'GulfStates', currency: 'AED' },
-  sa: { region: 'GulfStates', currency: 'SAR' },
-  au: { region: 'Australia', currency: 'AUD' },
-  nz: { region: 'NewZealand', currency: 'NZD' },
-  za: { region: 'SouthAfrica', currency: 'ZAR' },
 };
 
 export function lookupCountryDefault(
