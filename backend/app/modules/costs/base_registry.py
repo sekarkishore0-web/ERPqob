@@ -261,14 +261,13 @@ def _global_variant(row: tuple[str, str, str, str, str, str, str, str]) -> BaseV
 
 _GLOBAL_FAMILY = BaseFamily(
     key="global",
-    name="Russia",
-    norm_system="GESN / FER / TER",
-    origin="Russia",
-    origin_flag="ru",
+    name="India (CWICR)",
+    norm_system="India market pricing (INR)",
+    origin="India",
+    origin_flag="in",
     description=(
-        "One comprehensive work-item catalogue, localized and repriced into 30 "
-        "markets and nine languages. Pick your market to get it in your language, "
-        "currency and local price level."
+        "India-only construction cost catalogue in INR and English. Use the "
+        "India CPWD add-on for CPWD-specific specifications and workflows."
     ),
     variants=[_global_variant(r) for r in _GLOBAL_MARKETS],
 )
