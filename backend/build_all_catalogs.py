@@ -16,7 +16,7 @@ REGIONS = {
     "EN": {"name": "English (Toronto)", "currency": "CAD", "lang": "en"},
     "ES": {"name": "Spanish (Barcelona)", "currency": "EUR", "lang": "es"},
     "FR": {"name": "French (Paris)", "currency": "EUR", "lang": "fr"},
-    "HI": {"name": "Hindi (Mumbai)", "currency": "INR", "lang": "hi"},
+    "HI": {"name": "English (Mumbai)", "currency": "INR", "lang": "en"},
     "PT": {"name": "Portuguese (Sao Paulo)", "currency": "BRL", "lang": "pt"},
     "RU": {"name": "Russian (St.Petersburg)", "currency": "RUB", "lang": "ru"},
     "UK": {"name": "English UK (London)", "currency": "GBP", "lang": "en"},
