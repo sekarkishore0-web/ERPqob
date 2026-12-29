@@ -41,7 +41,7 @@ rate is the most common way an Indian estimate ends up wrong.
   executable checks; the two rules above are what the engine runs.
 - **A seven-step onboarding wizard** that collects the work type, the
   specification, the rate schedule, the tax position and the statutory
-  registrations, in English and Hindi.
+  registrations, in English only.
 - **A demo project**, `govt-building-delhi`: a six-storey central government
   office block at Lodhi Road, 97 priced items across 13 sub-heads from
   earthwork to external services, on DSR rates at a Delhi price level, with
