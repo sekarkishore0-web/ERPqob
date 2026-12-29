@@ -190,7 +190,7 @@ That is a hard rule and it is enforced by several gates.
 
 The failure that gates do not catch is this. If you add a new key to
 `frontend/src/app/locales/en.ts` and stop there, the application does not crash. It falls back to
-English in every other language, silently, on screen, for every user who is not reading in
+English throughout the application interface, on screen, for every user.
 English. Lint passes. The type check passes. The build passes. The tests pass. This has shipped.
 When you add a string, add it to every locale, or use the translation tooling to do so, and
 verify by switching language rather than by watching a gate go green.
@@ -212,7 +212,7 @@ the question is to run it.
 
 Backend validation messages are a separate bundle with a separate and much smaller reach.
 `backend/app/core/validation/messages/` ships `en.json`, `de.json`, `es.json` and `ru.json`, and
-that is all of them. Four languages on the backend against 44 offered on the frontend. Nothing in
+that is all of them. One language on the backend and one offered on the frontend: English. Nothing in
 the interface tells a user this, and a validation report in, say, Polish will come back with
 English message text. The resolution order is the requested locale, then English, then a
 humanised form of the key, so it degrades quietly rather than breaking.
@@ -311,7 +311,7 @@ Finally, tell it about the traps, because it will not infer them and each one pr
 looks right:
 
 A module directory without `manifest.py` is invisible to the loader, with no error. A string
-added only to `en.ts` falls back silently in 40 other languages with every gate green.
+added only to `en.ts` falls back only to English because English is the sole offered interface language.
 `frontend/src/features/` and `frontend/src/modules/` are two different systems with different
 registration, and advice about one is wrong about the other. `tsc --noEmit` is not the gate,
 `npm run build` is, and they disagree. And an assistant will tend to treat a remote pipeline as
