@@ -90,13 +90,12 @@ def _locale_files() -> set[str]:
     return codes
 
 
-def test_supported_locales_match_the_files_on_disk() -> None:
-    """A file with no list entry is unreachable; a list entry with no file serves English."""
+def test_supported_locales_are_a_subset_of_the_shipped_files() -> None:
+    """Only English is selectable; archived translation files are not offered."""
     files = _locale_files()
     listed = set(SUPPORTED_LOCALES)
-    assert listed == files, (
-        f"listed but no file: {sorted(listed - files)}; file but not listed: {sorted(files - listed)}"
-    )
+    assert listed == {"en"}
+    assert listed <= files
 
 
 def test_supported_locales_has_no_duplicates() -> None:
