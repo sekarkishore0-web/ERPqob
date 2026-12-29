@@ -102,14 +102,14 @@ export type CountryPackId = (typeof COUNTRY_PACKS)[number]['id'];
  * ``noUncheckedIndexedAccess``.
  */
 export const DEFAULT_COUNTRY_PACK: CountryPack = COUNTRY_PACKS[0] ?? {
-  id: 'us',
-  labelKey: 'onboarding.pack_us',
-  labelDefault: 'United States',
-  flagId: 'us',
-  locale: 'en',
-  region: 'USA_USD',
-  demoId: 'medical-us',
-  classification: 'MasterFormat',
+  id: 'in',
+  labelKey: 'onboarding.pack_in',
+  labelDefault: 'India',
+  flagId: 'in',
+  locale: 'hi',
+  region: 'HI_MUMBAI',
+  demoId: 'govt-building-delhi',
+  classification: 'CWICR',
 };
 
 /** Look up a Country Pack by id. */
