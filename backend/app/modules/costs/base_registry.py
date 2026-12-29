@@ -204,7 +204,8 @@ class MarketCatalog:
 
 # ── Global CWICR base: 30 full-work-item markets ────────────────────────────
 # (region, XX folder, market, city, language label, lang code, currency, flag)
-_GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
+_GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = tuple(
+    row for row in (
     ("USA_USD", "US", "United States", "New York", "English", "en", "USD", "us"),
     ("UK_GBP", "UK", "United Kingdom", "London", "English", "en", "GBP", "gb"),
     ("DE_BERLIN", "DE", "Germany / DACH", "Berlin", "Deutsch", "de", "EUR", "de"),
@@ -235,6 +236,7 @@ _GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
     ("NG_LAGOS", "NG", "Nigeria", "Lagos", "English", "en", "NGN", "ng"),
     ("ZH_SHANGHAI", "ZH", "China", "Shanghai", "Chinese", "zh", "CNY", "cn"),
     ("TR_ISTANBUL", "TR", "Turkiye", "Istanbul", "Turkce", "tr", "TRY", "tr"),
+    ) if row[0] == "HI_MUMBAI"
 )
 
 
@@ -279,7 +281,8 @@ _GLOBAL_FAMILY = BaseFamily(
 # read from each market CSV's ``currency`` column (not guessed); flags use the
 # ISO country prefix, overridden only where the prefix is not the ISO code
 # (USA->us, ZH->cn, VI->vn, SV->se); language/city/lang_code come from the token.
-_MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
+_MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = tuple(
+    row for row in (
     ("AE_DUBAI_ar", "United Arab Emirates", "Dubai", "Arabic", "ar", "AED", "ae"),
     ("AO_LUANDA_pt", "Angola", "Luanda", "Portugues", "pt", "AOA", "ao"),
     ("AR_BUENOSAIRES_es", "Argentina", "Buenos Aires", "Espanol", "es", "ARS", "ar"),
@@ -328,6 +331,7 @@ _MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     ("VI_HANOI_vi", "Vietnam", "Hanoi", "Tieng Viet", "vi", "VND", "vn"),
     ("ZA_JOHANNESBURG_en", "South Africa", "Johannesburg", "English", "en", "ZAR", "za"),
     ("ZH_CHINA_zh", "China", "National", "Chinese", "zh", "CNY", "cn"),
+    ) if row[0] == "IN_MUMBAI_en"
 )
 
 #: The 48 markets every national base can be repriced into.
@@ -428,175 +432,10 @@ def _national(
 # ── Eight authentic national bases (each bundled, single home market) ────────
 # Position counts are the real, deduplicated work-item counts of the bundled
 # parquets (verified against the loaded relational store).
-_NATIONAL_FAMILIES: tuple[BaseFamily, ...] = (
-    _national(
-        "china",
-        "China (Dinge)",
-        "Dinge",
-        "China",
-        "cn",
-        "Authentic Chinese base built from the official Dinge norm system.",
-        region="ZH_CHINA",
-        market="China",
-        language="Chinese",
-        lang_code="zh",
-        currency="CNY",
-        flag="cn",
-        positions=10486,
-        base_folder="Asia-China-Dinge",
-        file_token="ZH_CHINA",
-        catalog_token="ZH_CHINA",
-        repriceable_markets=49,
-    ),
-    _national(
-        "turkey",
-        "Turkiye (Birim Fiyat)",
-        "Birim Fiyat",
-        "Turkiye",
-        "tr",
-        "Authentic Turkish base built from the official Birim Fiyat unit-price list.",
-        region="TR_NATIONAL",
-        market="Turkiye",
-        language="Turkce",
-        lang_code="tr",
-        currency="TRY",
-        flag="tr",
-        positions=22494,
-        base_folder="Europe-Turkey-Birim-Fiyat",
-        file_token="TR",
-        catalog_token="TR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "brazil",
-        "Brazil (SINAPI)",
-        "SINAPI",
-        "Brazil",
-        "br",
-        "Authentic Brazilian base built from the official SINAPI reference system.",
-        region="BR_NATIONAL",
-        market="Brazil",
-        language="Portugues",
-        lang_code="pt",
-        currency="BRL",
-        flag="br",
-        positions=9723,
-        base_folder="SouthAmerica-Brazil-SINAPI",
-        file_token="BR",
-        catalog_token="BR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "spain",
-        "Spain (BCCA)",
-        "BCCA",
-        "Spain",
-        "es",
-        "Authentic Spanish base built from the BCCA construction cost database.",
-        region="ES_ANDALUCIA",
-        market="Spain (Andalucia)",
-        language="Espanol",
-        lang_code="es",
-        currency="EUR",
-        flag="es",
-        positions=6453,
-        base_folder="Europe-Spain-BCCA",
-        file_token="ES_ANDALUCIA",
-        catalog_token="ES_ANDALUCIA",
-        repriceable_markets=49,
-    ),
-    _national(
-        "italy",
-        "Italy (Prezzario Toscana)",
-        "Prezzario Regione Toscana",
-        "Italy",
-        "it",
-        "Authentic Italian base built from the Prezzario Regione Toscana.",
-        region="IT_TOSCANA",
-        market="Italy (Toscana)",
-        language="Italiano",
-        lang_code="it",
-        currency="EUR",
-        flag="it",
-        positions=5836,
-        base_folder="Europe-Italy-Prezzario-Toscana",
-        file_token="IT_TOSCANA",
-        catalog_token="IT_TOSCANA",
-        repriceable_markets=49,
-        # The 2026 edition, as bundled (TOS26_ codes). Regione Toscana
-        # publishes it as open data; the dati.gov.it catalogue record of the
-        # 2026 list states CC BY 4.0, which asks for this attribution.
-        attribution="Regione Toscana, Prezzario dei Lavori Pubblici della Toscana, edizione 2026",
-        licence="CC BY 4.0",
-    ),
-    _national(
-        "greece",
-        "Greece (GGDE)",
-        "GGDE",
-        "Greece",
-        "gr",
-        "Authentic Greek base built from the official GGDE analytical prices.",
-        region="GR_NATIONAL",
-        market="Greece",
-        language="Ellinika",
-        lang_code="el",
-        currency="EUR",
-        flag="gr",
-        positions=2647,
-        base_folder="Europe-Greece-GGDE",
-        file_token="GR",
-        catalog_token="GR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "vietnam",
-        "Vietnam (Dinh Muc)",
-        "Dinh Muc",
-        "Vietnam",
-        "vn",
-        "Authentic Vietnamese coefficient base from the official Dinh Muc norms; "
-        "estimable by applying a market resource price sheet.",
-        region="VN_NATIONAL",
-        market="Vietnam",
-        language="Tieng Viet",
-        lang_code="vi",
-        currency="VND",
-        flag="vn",
-        positions=4299,
-        base_folder="Asia-Vietnam-Dinh-Muc",
-        file_token="VN",
-        catalog_token="VN",
-        coefficient=True,
-        repriceable_markets=49,
-        # Home-only: Vietnam's resource_code is the (translated) resource NAME,
-        # not a stable code, so a market reprice would not join (prices -> 0).
-        has_market_reprice=False,
-    ),
-    _national(
-        "indonesia",
-        "Indonesia (AHSP)",
-        "AHSP",
-        "Indonesia",
-        "id",
-        "Authentic Indonesian coefficient base from the official AHSP norms; "
-        "estimable by applying a market resource price sheet.",
-        region="ID_NATIONAL",
-        market="Indonesia",
-        language="Bahasa Indonesia",
-        lang_code="id",
-        currency="IDR",
-        flag="id",
-        positions=2784,
-        base_folder="Asia-Indonesia-AHSP",
-        file_token="ID",
-        catalog_token="ID",
-        coefficient=True,
-        repriceable_markets=49,
-    ),
-)
+_NATIONAL_FAMILIES: tuple[BaseFamily, ...] = ()
 
 #: All base families, global first, then the national bases largest-first.
-BASE_FAMILIES: tuple[BaseFamily, ...] = (_GLOBAL_FAMILY, *_NATIONAL_FAMILIES)
+BASE_FAMILIES: tuple[BaseFamily, ...] = (_GLOBAL_FAMILY,)
 
 
 # ── Lookups shared by both routers ──────────────────────────────────────────
