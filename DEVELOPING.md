@@ -197,15 +197,11 @@ verify by switching language rather than by watching a gate go green.
 
 Counting the languages is worth doing carefully, because the obvious numbers disagree and every
 one of them is correct about something. There are 45 locale files in `frontend/src/app/locales/`,
-44 entries in the `SUPPORTED_LANGUAGES` list in `frontend/src/app/i18n.ts`, and 38 distinct
-languages, because four of those entries are regional variants of Spanish, Portuguese or English
-rather than languages of their own. The gap between the first two numbers is one file that exists
-and is deliberately not offered: `mn` is held back until a native speaker has read it, after five
-invented roots passed every gate in it, and the comment beside its place in the list says so. So
-count files when you are asking about coverage, count `SUPPORTED_LANGUAGES` when you are asking
-what a user can select, and fold the regional variants together when you are asking how many
-languages the product speaks. If you inherit a single number for this, it is wrong for two of the
-three questions.
+1 entry in the `SUPPORTED_LANGUAGES` list in `frontend/src/app/i18n.ts`, and 1 supported
+application language: English. The other locale files remain in the source tree for reference and
+translation history, but are not selectable or loaded by the application. Count files when you
+are asking about archived translation coverage; count `SUPPORTED_LANGUAGES` when you are asking
+what a user can select. The product currently offers English only.
 
 Do not inherit these three from this paragraph either. It carried the counts from two releases
 back for long enough to be wrong about both of them, and it also still said Uzbek was commented
