@@ -287,25 +287,11 @@ Win work and keep clients close.
 
 ### Regional packs
 
-Country and region standards, forms and tax rules. Enable the pack for where
-you work.
+This distribution includes one country-specific regional pack:
 
-- **Regional Pack - DACH (DE/AT/CH)** `dach_pack` - GAEB exchange formats, VOB terms, DIN 276 cost groups and HOAI fees.
-- **Regional Pack - United Kingdom** `uk_pack` - JCT and NEC4 forms, NRM2 measurement, CIS tax and interim valuations.
-- **Regional Pack - United States** `us_pack` - AIA G702 applications, MasterFormat divisions, imperial units and USD.
-- **Regional Pack - California** `us_ca_pack` - district sales tax stack, state prevailing wage, retention caps and the statutory payment and lien clocks, on top of the US pack.
-- **Regional Pack - Texas** `us_tx_pack` - lump sum against separated contract sales tax, local prevailing wage, public works retainage caps and the statutory payment and lien clocks, on top of the US pack.
-- **Regional Pack - India** `india_pack` - IS codes, CPWD and MES rate references, multi-rate GST and INR.
-- **Regional Pack - Latin America** `latam_pack` - SINAPI (Brazil), NTDIF (Mexico) and regional currencies.
-- **Regional Pack - Mexico** `mexico_pack` - APU unit-price analysis under LOPSRM public-works rules with IVA.
-- **Regional Pack - Middle East & GCC** `middle_east_pack` - FIDIC forms, Islamic calendar, GCC VAT and bilingual PDFs.
-- **Regional Pack - Asia-Pacific** `asia_pac_pack` - AU, NZ, Japan and Singapore standards with regional currencies.
-- **Regional Pack - China** `china_pack` - GB 50500 bill of quantities valuation, the GB 50854-50862 measurement family, national and provincial quotas, VAT and CNY.
-- **Regional Pack - South Africa** `sa_pack` - SANS 1200 and ASAQS measurement, CIDB grading and preferential procurement.
-- **Regional Pack - Russia & CIS** `russia_pack` - GESN, FER and TER cost databases, VAT rates and local contract templates.
-- **Payment Clock** `payment_clock` - computes statutory payment notice dates and reports the legal consequence when a deadline passes unanswered.
-- **Withholding Tax** `tax_withholding` - computes statutory construction withholding deductions and reverse-charge VAT determinations on payments and invoices.
-- **E-invoice clearance** `einvoice_clearance` - registers and tracks the government clearance state of electronic invoices on national authority platforms.
+- **Regional Pack - India** `india_pack` - Indian standards, CPWD and MES rate references, GST and INR. The separate `packs/india-cpwd` add-on provides India CPWD-specific workflows.
+
+Generic industry packs and shared ERP modules are not country packs and remain available.
 
 ### Platform, admin and framework
 
@@ -546,3 +532,13 @@ If you scaffold a module on behalf of a user:
 - If a module needs a new translation key, add the English fallback to
   `i18n-fallbacks.ts` in every locale block you touch. Never leave a raw
   English string in TSX code.
+
+
+## Regional pack scope
+
+This distribution ships the India regional pack only. The supported regional
+configuration is `india_pack`, with the separate India CPWD standards add-on
+under `packs/india-cpwd`. Other country-specific packs are not part of the
+India-focused product configuration. Shared ERP modules, global country and
+language infrastructure, currency utilities, and generic industry packs remain
+available and must not be treated as regional packs.

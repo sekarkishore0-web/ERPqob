@@ -43,19 +43,7 @@ from typing import Any
 #: ``test_us_pack_measurement_system_governs_boq_validation`` fails when this
 #: tuple drifts from the packs on disk.
 PACK_CONFIG_MODULES: tuple[str, ...] = (
-    "app.modules.asia_pac_pack.config",
-    "app.modules.china_pack.config",
-    "app.modules.dach_pack.config",
     "app.modules.india_pack.config",
-    "app.modules.latam_pack.config",
-    "app.modules.mexico_pack.config",
-    "app.modules.middle_east_pack.config",
-    "app.modules.russia_pack.config",
-    "app.modules.sa_pack.config",
-    "app.modules.uk_pack.config",
-    "app.modules.us_ca_pack.config",
-    "app.modules.us_pack.config",
-    "app.modules.us_tx_pack.config",
 )
 
 #: The measurement systems a pack may declare. A pack naming anything else is

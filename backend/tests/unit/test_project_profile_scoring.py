@@ -106,7 +106,7 @@ def test_preset_yields_expected_must_set(preset: str) -> None:
         assert a.score == SCORE_PRESET
 
     # 3. Region pack auto-added as must / region.
-    pack = REGION_PACK["dach"]
+    pack = REGION_PACK["india"]
     assert by_name[pack].tier == "must"
     assert by_name[pack].source == "region" and by_name[pack].enabled
 
