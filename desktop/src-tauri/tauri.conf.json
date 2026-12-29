@@ -70,29 +70,9 @@
         "installMode": "perMachine",
         "installerHooks": "windows/hooks.nsh",
         "template": "windows/installer.nsi",
-        "displayLanguageSelector": true,
+        "displayLanguageSelector": false,
         "languages": [
-          "English",
-          "German",
-          "French",
-          "Spanish",
-          "SpanishInternational",
-          "Italian",
-          "Portuguese",
-          "PortugueseBR",
-          "Dutch",
-          "Polish",
-          "Norwegian",
-          "Swedish",
-          "Bulgarian",
-          "Russian",
-          "Turkish",
-          "Arabic",
-          "SimpChinese",
-          "TradChinese",
-          "Japanese",
-          "Korean",
-          "Vietnamese"
+          "English"
         ]
       }
     },
