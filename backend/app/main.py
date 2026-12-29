@@ -4485,7 +4485,7 @@ def create_app() -> FastAPI:
 
         report_email_config_at_startup(settings)
 
-        # Load translations (37 languages)
+        # Load the English translation catalogue
         _section("i18n")
         from app.core.i18n import load_translations
 
