@@ -438,7 +438,7 @@ def _match_supported(tag: str) -> str | None:
 #: Countries whose pack speaks English although the interface offers a language
 #: of the country, with the reason.
 ENGLISH_BY_CHOICE: dict[str, str] = {
-    "IN": "Indian contracts, the CPWD schedules and the DSR are written in English; Hindi is offered beside it.",
+    "IN": "Indian contracts, the CPWD schedules and the DSR are written in English; the application is intentionally English-only.",
 }
 
 
