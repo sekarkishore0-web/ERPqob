@@ -18,12 +18,10 @@ MANIFEST = PartnerPackManifest(
         "developers: CPWD Specifications 2019 + Works Manual 2019, "
         "CPWD DSR 2023, full IS-codes bundle (456, 800, 1893, 875, 13920), "
         "NBC 2016 with 2024 amendments, RERA 2016, GST + TDS u/s 194C + "
-        "BOCW labour cess. English + Hindi UI."
+        "BOCW labour cess. English-only UI."
     ),
     default_locale="en-IN",
-    additional_locales={
-        "hi": "locales/hi.json",
-    },
+    additional_locales={},
     cwicr_regions=[
         # One Indian catalogue exists and this is its marketplace slug. The
         # list used to name seven metros; six of them resolved to nothing, and
