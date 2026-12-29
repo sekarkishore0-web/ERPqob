@@ -16,9 +16,25 @@ import type {
 } from './academyTypes';
 import type { LifecycleStage, ProfessionalRole } from '@/features/cases/types';
 
-export const CATALOG = ACADEMY_CATALOG;
-export const VIDEOS: AcademyVideo[] = ACADEMY_CATALOG.videos;
-export const SERIES: AcademySeries[] = ACADEMY_CATALOG.series;
+// The product is configured for India. Keep India-specific lessons and
+// market-neutral English lessons; never surface country-specific courses for
+// Germany, Canada or another market in the Learning experience.
+const INDIA_SERIES = new Map(ACADEMY_CATALOG.series.map((series) => [series.id, series]));
+const isIndiaLearningVideo = (video: AcademyVideo): boolean => {
+  const series = INDIA_SERIES.get(video.series);
+  if (video.language !== 'en') return false;
+  if (video.market) return video.market === 'IN';
+  return !series?.market || series.market === 'IN';
+};
+
+export const VIDEOS: AcademyVideo[] = ACADEMY_CATALOG.videos.filter(isIndiaLearningVideo);
+const visibleSeriesIds = new Set(VIDEOS.map((video) => video.series));
+export const SERIES: AcademySeries[] = ACADEMY_CATALOG.series.filter((series) => visibleSeriesIds.has(series.id));
+export const CATALOG = {
+  ...ACADEMY_CATALOG,
+  videos: VIDEOS,
+  series: SERIES,
+};
 
 /** Result families in the order the page shows them. */
 export const RESULT_FAMILIES: ResultFamily[] = [
