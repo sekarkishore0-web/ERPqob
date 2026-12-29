@@ -206,7 +206,7 @@ Construction cost estimation software is expensive, closed-source, and locked to
 
 ### Application language
 
-The application UI offers 1 language: English. The backend serves 1 language to UI requests: English. There is 1 distinct language available in the application.
+The application UI offers 1 language: English. The backend serves 1 language to UI requests: English. There is 1 distinct language available in the application. The desktop app ships 1 language.
 There is 1 offered language in the picker. Indian project settings, standards, rates and currency remain configured for India and INR.
 
 ### How It Compares
