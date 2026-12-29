@@ -105,9 +105,9 @@ describe('search', () => {
     expect(hitIds(searchVideos({ ...NO_FILTERS, query: 'site toronto' }, FIXTURE))).toEqual([]);
   });
 
-  it('finds real chapters in the German series', () => {
+  it('does not expose German lessons in the India-only learning catalogue', () => {
     const hits = searchVideos({ ...NO_FILTERS, query: 'Lernprojekt' });
-    expect(hits.some((h) => h.chapters.length > 0)).toBe(true);
+    expect(hits).toEqual([]);
   });
 });
 
@@ -138,11 +138,9 @@ describe('recommendations', () => {
     expect(list.slice(0, 3).every((v) => v.status === 'published')).toBe(true);
   });
 
-  it('recommends the Canadian series to a Canadian estimator in the real catalogue', () => {
+  it('does not recommend Canadian-market lessons in the India-only catalogue', () => {
     const list = recommend({ role: 'estimator', market: 'CA', language: 'en' });
-    expect(list.length).toBeGreaterThan(0);
-    expect(list.every((v) => !v.market || v.market === 'CA')).toBe(true);
-    expect(list[0]?.market).toBe('CA');
+    expect(list).toEqual([]);
   });
 });
 
@@ -163,8 +161,7 @@ describe('links and URLs', () => {
   it('plays a series in order', () => {
     expect(ids(playlist('q', FIXTURE))).toEqual(['qc1', 'qc']);
     const landshut = playlist('landshut-de');
-    expect(landshut).toHaveLength(12);
-    expect(landshut.map((v) => v.seriesOrder)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(landshut).toEqual([]);
   });
 
   it('finds the videos for a module screen and for a case', () => {
