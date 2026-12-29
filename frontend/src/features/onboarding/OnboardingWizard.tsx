@@ -325,7 +325,7 @@ const LANG_TO_REGION: Record<string, string> = {
   zh: 'ZH_SHANGHAI',
   ar: 'AR_DUBAI',
   hi: 'HI_MUMBAI',
-  en: 'USA_USD',
+  en: 'HI_MUMBAI',
   tr: 'TR_ISTANBUL',
   it: 'IT_ROME',
   ja: 'JA_TOKYO',
