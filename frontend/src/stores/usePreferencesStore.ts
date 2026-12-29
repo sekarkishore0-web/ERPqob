@@ -81,11 +81,11 @@ interface Preferences {
 const RETIRED_KEYS = ['vatRate', 'defaultRegion', 'defaultStandard'] as const;
 
 const DEFAULTS: Preferences = {
-  currency: 'EUR',
+  currency: 'INR',
   measurementSystem: 'metric',
   dateFormat: 'auto',
   numberLocale: 'auto',
-  defaultCurrency: 'EUR',
+  defaultCurrency: 'INR',
 };
 
 /**
@@ -111,7 +111,7 @@ function readPreferences(): Preferences {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULTS;
     const { _v: version, ...stored } = JSON.parse(raw) as Partial<Preferences> & { _v?: number };
-    const prefs: Preferences = { ...DEFAULTS, ...stored };
+    const prefs: Preferences = { ...DEFAULTS, ...stored, currency: 'INR', defaultCurrency: 'INR', measurementSystem: 'metric', numberLocale: 'en-IN' };
     for (const key of RETIRED_KEYS) delete (prefs as unknown as Record<string, unknown>)[key];
     if ((version ?? 1) < SCHEMA_VERSION && prefs.numberLocale === LEGACY_NUMBER_LOCALE) {
       prefs.numberLocale = 'auto';
