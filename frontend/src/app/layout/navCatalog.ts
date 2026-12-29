@@ -983,12 +983,8 @@ export const navGroups: NavGroup[] = [
 // regional-specific condition, and the `separator: true` it carried sat
 // inside that same skipped branch, so no divider is lost by deleting it.
 //
-// Where regional packs are surfaced instead: the thirteen backend data
-// packs (`oe_us_pack`, `oe_dach_pack`, `oe_uk_pack`, …) appear on
-// `/modules` under the "Regional Standards" category, in
-// Settings -> Modules, and in the onboarding module picker. They expose a
-// single `GET /config/` endpoint and carry no page of their own, so a
-// sidebar row for one would have nowhere to point.
+// The India regional pack is surfaced on `/modules` and in the onboarding
+// module picker. It exposes configuration data rather than a standalone page.
 //
 // Note that `regional` names two unrelated axes. `ModuleManifest.category`
 // is the shelf a module sits on for the registry page; `ModuleNavItem.group`
