@@ -1970,35 +1970,8 @@
     // ?lang= is honoured first, mirroring the application's own resolver. It
     // is not a setting and there is no UI for it; it is how this file can be
     // opened in a browser and checked in a language the machine is not set to.
-    var SPLASH_LANG = (function () {
-      var candidates = [];
-      try {
-        var q = new URLSearchParams(window.location.search).get('lang');
-        if (q) { candidates.push(q); }
-      } catch (e) { /* no URL API or odd query; fall through */ }
-      try {
-        var navs = (navigator.languages && navigator.languages.length)
-          ? navigator.languages
-          : [navigator.language];
-        for (var i = 0; i < navs.length; i++) {
-          if (navs[i]) { candidates.push(navs[i]); }
-        }
-      } catch (e) { /* no navigator languages; fall through to English */ }
-
-      for (var j = 0; j < candidates.length; j++) {
-        var parts = String(candidates[j]).trim().split('-');
-        // Match how a two-part tag is normally written, so "pt-br" and "PT-BR"
-        // both find a "pt-BR" table if one is ever added.
-        var exact = parts.length === 2
-          ? parts[0].toLowerCase() + '-' + parts[1].toUpperCase()
-          : String(candidates[j]).trim();
-        if (SPLASH_I18N[exact]) { return exact; }
-        if (SPLASH_INHERIT[exact]) { return SPLASH_INHERIT[exact]; }
-        var base = parts[0].toLowerCase();
-        if (SPLASH_I18N[base]) { return base; }
-      }
-      return 'en';
-    })();
+    // The desktop application is English-only, so the startup screen is too.
+    var SPLASH_LANG = 'en';;
 
     // Look a string up: the resolved language, then its base language, then
     // English. A key that is missing everywhere returns an empty string rather
