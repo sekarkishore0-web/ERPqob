@@ -382,3 +382,13 @@ attention currently is.
 `SECURITY.md` for reporting a vulnerability, which should not go through a public issue.
 
 Everything else: info@datadrivenconstruction.io
+
+
+## Regional pack scope
+
+This distribution ships the India regional pack only. The supported regional
+configuration is `india_pack`, with the separate India CPWD standards add-on
+under `packs/india-cpwd`. Other country-specific packs are not part of the
+India-focused product configuration. Shared ERP modules, global country and
+language infrastructure, currency utilities, and generic industry packs remain
+available and must not be treated as regional packs.
