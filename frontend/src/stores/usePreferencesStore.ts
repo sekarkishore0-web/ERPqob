@@ -274,7 +274,7 @@ const SEEDED_ACCOUNT_LOCALE: NumberLocale | undefined =
  * currency while lakh and crore grouping was unreachable by any choice.
  */
 export const NUMBER_LOCALES: readonly NumberLocale[] = [
-  'auto', 'de-DE', 'en-US', 'en-GB', 'fr-FR', 'ru-RU', 'ar-SA', 'ja-JP', 'zh-CN', 'es-MX', 'en-IN', 'de-CH',
+  'auto', 'en-IN',
 ];
 
 /**
