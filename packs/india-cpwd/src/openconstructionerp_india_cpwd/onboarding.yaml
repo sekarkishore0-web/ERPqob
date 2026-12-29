@@ -68,10 +68,10 @@ steps:
       - { key: enable_qpr_quarterly, label: "Enable Quarterly Progress Report (QPR) generation for RERA portal", type: checkbox, default: false, show_if: "is_rera_developer == true" }
 
   - id: review
-    title: "Review and finish / समीक्षा एवं समापन"
-    body: "We will create your first Indian project workspace with CPWD/IS/NBC/RERA validation as selected, the DSR rate book you chose, GST + TDS + labour-cess templates, and Hindi + English UI. You can change everything later in Settings. हम आपका पहला कार्यक्षेत्र चुनी गई सेटिंग्स के साथ बनाएंगे।"
+    title: "Review and finish"
+    body: "We will create your first Indian project workspace with CPWD/IS/NBC/RERA validation as selected, the DSR rate book you chose, GST + TDS + labour-cess templates, and an English-only interface. You can change your project settings later."
     action:
-      label: "Create my India workspace / मेरा कार्यक्षेत्र बनाएं"
+      label: "Create my India workspace"
       apply:
         - set_default_currency: INR
         - set_tax_template: in_gst_18
