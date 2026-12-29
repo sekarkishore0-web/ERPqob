@@ -116,7 +116,7 @@ def test_the_discovery_read_the_modules_the_picker_and_the_locale(
     assert len(modules) >= 150, f"only {len(modules)} backend module manifests were read from {MODULES_DIR}"
 
     regional = sorted(key for key, category in modules.items() if category == "regional")
-    assert regional == ["india_pack"], f"the India-only distribution should expose only india_pack, got {regional}"
+    assert regional == ["india_pack", "payment_clock"], f"expected India pack plus shared Payment Clock, got {regional}"
 
     assert len(entries) >= 150, f"only {len(entries)} entries were read from {PICKER}"
     crude = len(_PICKER_KEY.findall(PICKER.read_text(encoding="utf-8")))
