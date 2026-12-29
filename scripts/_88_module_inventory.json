@@ -21,13 +21,6 @@
     "description": "Interactive visual map of system architecture"
   },
   {
-    "folder": "asia_pac_pack",
-    "name": "oe_asia_pac_pack",
-    "display_name": "Regional Pack — Asia-Pacific",
-    "category": "regional",
-    "description": null
-  },
-  {
     "folder": "assemblies",
     "name": "oe_assemblies",
     "display_name": "Assemblies & Calculations",
@@ -196,13 +189,6 @@
     "description": null
   },
   {
-    "folder": "dach_pack",
-    "name": "oe_dach_pack",
-    "display_name": "Regional Pack — DACH (DE/AT/CH)",
-    "category": "regional",
-    "description": null
-  },
-  {
     "folder": "daily_diary",
     "name": "oe_daily_diary",
     "display_name": "Daily Site Diary",
@@ -322,13 +308,6 @@
     "description": null
   },
   {
-    "folder": "latam_pack",
-    "name": "oe_latam_pack",
-    "display_name": "Regional Pack — Latin America",
-    "category": "regional",
-    "description": null
-  },
-  {
     "folder": "markups",
     "name": "oe_markups",
     "display_name": "Markups & Annotations",
@@ -355,13 +334,6 @@
     "display_name": "Meetings",
     "category": "core",
     "description": "Meeting minutes management — agendas, attendees, action items, and status tracking"
-  },
-  {
-    "folder": "middle_east_pack",
-    "name": "oe_middle_east_pack",
-    "display_name": "Regional Pack — Middle East & GCC",
-    "category": "regional",
-    "description": null
   },
   {
     "folder": "ncr",
@@ -476,13 +448,6 @@
     "description": "Track project risks, assess probability and impact, manage mitigation strategies"
   },
   {
-    "folder": "russia_pack",
-    "name": "oe_russia_pack",
-    "display_name": "Regional Pack — Russia & CIS",
-    "category": "regional",
-    "description": null
-  },
-  {
     "folder": "safety",
     "name": "oe_safety",
     "display_name": "Safety Management",
@@ -574,25 +539,11 @@
     "description": "Formal document transmittal management with recipients, acknowledgements, and responses"
   },
   {
-    "folder": "uk_pack",
-    "name": "oe_uk_pack",
-    "display_name": "Regional Pack — United Kingdom",
-    "category": "regional",
-    "description": null
-  },
-  {
     "folder": "uploads",
     "name": "oe_uploads",
     "display_name": "Direct Uploads",
     "category": "core",
     "description": "HMAC-signed direct PUT endpoint for LocalStorageBackend presigned URLs."
-  },
-  {
-    "folder": "us_pack",
-    "name": "oe_us_pack",
-    "display_name": "Regional Pack — United States",
-    "category": "regional",
-    "description": null
   },
   {
     "folder": "users",
