@@ -37,7 +37,7 @@ import {
 
 const TIMEZONES = [
   'Asia/Kolkata',
-] as const;;
+] as const;
 
 // 'auto' is added in the component so its label can be translated; the four
 // explicit sizes are shown as their own dimensions, which need no translation.
