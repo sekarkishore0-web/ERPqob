@@ -522,18 +522,6 @@ MARKETPLACE_MODULES: list[MarketplaceModule] = [
         tags=["English", "Default"],
         price="Free",
     ),
-    MarketplaceModule(
-        id="lang-it",
-        name="Italiano (Italian)",
-        description="Italian language pack - UI labels, validation messages, cost database descriptions, and report templates.",
-        category="language",
-        icon="Globe",
-        version="1.0.0",
-        size_mb=0.13,
-        author=_OE,
-        tags=["Italian", "Europe"],
-        price="Free",
-    ),
     # ── Converters (4) ───────────────────────────────────────────────────
     MarketplaceModule(
         id="converter-dwg",
