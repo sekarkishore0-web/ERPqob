@@ -1,29 +1,10 @@
 # DDC-CWICR-OE: DataDrivenConstruction · OpenConstructionERP
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
-"""Single source of truth for the CWICR cost-base catalog.
+"""Single source of truth for the India-only CWICR cost-base catalog.
 
-The public DDC CWICR data repository publishes nine cost-base families. One of
-them, the global CWICR base (derived from the GESN / FER / TER norm structure),
-is fully built out: its work-item catalogue is localized and repriced into 30
-markets and nine languages, and each market ships a complete work-item parquet.
-The other eight are authentic national bases built directly from each country's
-official norm system (China Dinge, Turkey Birim Fiyat, Brazil SINAPI, Spain
-BCCA, Italy Prezzario Regione Toscana, Greece GGDE, Vietnam Dinh Muc, Indonesia
-AHSP); each ships one full home-market work-item base.
-
-This module is the one place that knows, for every loadable base, its platform
-region id, the GitHub path of its work-item parquet, the folder holding its
-resource-catalog CSV, and the work-item ("position") count shown in the base
-browser before anything is loaded. Both the cost-item loader
-(``app.modules.costs.router``) and the resource-catalog loader
-(``app.modules.catalog.router``) resolve their GitHub download paths from here,
-and the ``GET /api/v1/costs/base-catalog`` endpoint serializes it, so the three
-user surfaces (import page, database setup, onboarding) never drift apart.
-
-The repository was restructured so every market parquet now lives nested under
-its national-base parent folder. Keeping the paths here, generated once, means a
-future restructure is a one-file change rather than a hunt through three
-hardcoded frontend arrays and two backend maps.
+Only the India Mumbai market variant is exposed. The shared CWICR item
+structure is retained for compatibility with common estimation workflows;
+foreign market variants and national cost-base families are not registered.
 """
 
 from __future__ import annotations
@@ -205,36 +186,8 @@ class MarketCatalog:
 # ── Global CWICR base: 30 full-work-item markets ────────────────────────────
 # (region, XX folder, market, city, language label, lang code, currency, flag)
 _GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
-    ("USA_USD", "US", "United States", "New York", "English", "en", "USD", "us"),
-    ("UK_GBP", "UK", "United Kingdom", "London", "English", "en", "GBP", "gb"),
-    ("DE_BERLIN", "DE", "Germany / DACH", "Berlin", "Deutsch", "de", "EUR", "de"),
-    ("ENG_TORONTO", "EN", "Canada / International", "Toronto", "English", "en", "CAD", "ca"),
-    ("FR_PARIS", "FR", "France", "Paris", "Francais", "fr", "EUR", "fr"),
-    ("SP_BARCELONA", "ES", "Spain / Latin America", "Barcelona", "Espanol", "es", "EUR", "es"),
-    ("PT_SAOPAULO", "PT", "Brazil / Portugal", "Sao Paulo", "Portugues", "pt", "BRL", "br"),
-    ("RU_STPETERSBURG", "RU", "Russia / CIS", "St. Petersburg", "Russian", "ru", "RUB", "ru"),
-    ("AR_DUBAI", "AR", "Middle East / Gulf", "Dubai", "Arabic", "ar", "AED", "ae"),
     ("HI_MUMBAI", "HI", "India / South Asia", "Mumbai", "English", "en", "INR", "in"),
-    ("AU_SYDNEY", "AU", "Australia", "Sydney", "English", "en", "AUD", "au"),
-    ("NZ_AUCKLAND", "NZ", "New Zealand", "Auckland", "English", "en", "NZD", "nz"),
-    ("IT_ROME", "IT", "Italy", "Rome", "Italiano", "it", "EUR", "it"),
-    ("NL_AMSTERDAM", "NL", "Netherlands", "Amsterdam", "Nederlands", "nl", "EUR", "nl"),
-    ("PL_WARSAW", "PL", "Poland", "Warsaw", "Polski", "pl", "PLN", "pl"),
-    ("CS_PRAGUE", "CS", "Czech Republic", "Prague", "Cestina", "cs", "CZK", "cz"),
-    ("HR_ZAGREB", "HR", "Croatia", "Zagreb", "Hrvatski", "hr", "EUR", "hr"),
-    ("BG_SOFIA", "BG", "Bulgaria", "Sofia", "Balgarski", "bg", "BGN", "bg"),
-    ("RO_BUCHAREST", "RO", "Romania", "Bucharest", "Romana", "ro", "RON", "ro"),
-    ("SV_STOCKHOLM", "SV", "Sweden", "Stockholm", "Svenska", "sv", "SEK", "se"),
-    ("JA_TOKYO", "JA", "Japan", "Tokyo", "Nihongo", "ja", "JPY", "jp"),
-    ("KO_SEOUL", "KO", "South Korea", "Seoul", "Hangugeo", "ko", "KRW", "kr"),
-    ("TH_BANGKOK", "TH", "Thailand", "Bangkok", "Thai", "th", "THB", "th"),
-    ("VI_HANOI", "VI", "Vietnam", "Hanoi", "Tieng Viet", "vi", "VND", "vn"),
-    ("ID_JAKARTA", "ID", "Indonesia", "Jakarta", "Bahasa Indonesia", "id", "IDR", "id"),
-    ("MX_MEXICOCITY", "MX", "Mexico", "Mexico City", "Espanol", "es", "MXN", "mx"),
-    ("ZA_JOHANNESBURG", "ZA", "South Africa", "Johannesburg", "English", "en", "ZAR", "za"),
-    ("NG_LAGOS", "NG", "Nigeria", "Lagos", "English", "en", "NGN", "ng"),
-    ("ZH_SHANGHAI", "ZH", "China", "Shanghai", "Chinese", "zh", "CNY", "cn"),
-    ("TR_ISTANBUL", "TR", "Turkiye", "Istanbul", "Turkce", "tr", "TRY", "tr"),
+
 )
 
 
@@ -259,14 +212,13 @@ def _global_variant(row: tuple[str, str, str, str, str, str, str, str]) -> BaseV
 
 _GLOBAL_FAMILY = BaseFamily(
     key="global",
-    name="Russia",
-    norm_system="GESN / FER / TER",
-    origin="Russia",
-    origin_flag="ru",
+    name="India (CWICR)",
+    norm_system="India market pricing (INR)",
+    origin="India",
+    origin_flag="in",
     description=(
-        "One comprehensive work-item catalogue, localized and repriced into 30 "
-        "markets and nine languages. Pick your market to get it in your language, "
-        "currency and local price level."
+        "India-only construction cost catalogue in INR and English. Use the "
+        "India CPWD add-on for CPWD-specific specifications and workflows."
     ),
     variants=[_global_variant(r) for r in _GLOBAL_MARKETS],
 )
@@ -280,54 +232,8 @@ _GLOBAL_FAMILY = BaseFamily(
 # ISO country prefix, overridden only where the prefix is not the ISO code
 # (USA->us, ZH->cn, VI->vn, SV->se); language/city/lang_code come from the token.
 _MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
-    ("AE_DUBAI_ar", "United Arab Emirates", "Dubai", "Arabic", "ar", "AED", "ae"),
-    ("AO_LUANDA_pt", "Angola", "Luanda", "Portugues", "pt", "AOA", "ao"),
-    ("AR_BUENOSAIRES_es", "Argentina", "Buenos Aires", "Espanol", "es", "ARS", "ar"),
-    ("AT_VIENNA_de", "Austria", "Vienna", "Deutsch", "de", "EUR", "at"),
-    ("AU_SYDNEY_en", "Australia", "Sydney", "English", "en", "AUD", "au"),
-    ("BG_SOFIA_bg", "Bulgaria", "Sofia", "Balgarski", "bg", "BGN", "bg"),
-    ("BR_SAOPAULO_pt", "Brazil", "Sao Paulo", "Portugues", "pt", "BRL", "br"),
-    ("CA_TORONTO_en", "Canada", "Toronto", "English", "en", "CAD", "ca"),
-    ("CH_ZURICH_de", "Switzerland", "Zurich", "Deutsch", "de", "CHF", "ch"),
-    ("CI_ABIDJAN_fr", "Cote d'Ivoire", "Abidjan", "Francais", "fr", "XOF", "ci"),
-    ("CM_DOUALA_fr", "Cameroon", "Douala", "Francais", "fr", "XAF", "cm"),
-    ("CZ_PRAGUE_cs", "Czech Republic", "Prague", "Cestina", "cs", "CZK", "cz"),
-    ("DE_BERLIN_de", "Germany", "Berlin", "Deutsch", "de", "EUR", "de"),
-    ("DE_MUNICH_de", "Germany", "Munich", "Deutsch", "de", "EUR", "de"),
-    ("EG_CAIRO_ar", "Egypt", "Cairo", "Arabic", "ar", "EGP", "eg"),
-    ("ES_MADRID_es", "Spain", "Madrid", "Espanol", "es", "EUR", "es"),
-    ("FR_PARIS_fr", "France", "Paris", "Francais", "fr", "EUR", "fr"),
-    ("GB_LONDON_en", "United Kingdom", "London", "English", "en", "GBP", "gb"),
-    ("GH_ACCRA_en", "Ghana", "Accra", "English", "en", "GHS", "gh"),
-    ("HR_ZAGREB_hr", "Croatia", "Zagreb", "Hrvatski", "hr", "EUR", "hr"),
-    ("ID_JAKARTA_id", "Indonesia", "Jakarta", "Bahasa Indonesia", "id", "IDR", "id"),
     ("IN_MUMBAI_en", "India", "Mumbai", "English", "en", "INR", "in"),
-    ("IT_ROME_it", "Italy", "Rome", "Italiano", "it", "EUR", "it"),
-    ("JP_TOKYO_ja", "Japan", "Tokyo", "Nihongo", "ja", "JPY", "jp"),
-    ("KE_NAIROBI_en", "Kenya", "Nairobi", "English", "en", "KES", "ke"),
-    ("KR_SEOUL_ko", "South Korea", "Seoul", "Hangugeo", "ko", "KRW", "kr"),
-    ("MA_CASABLANCA_ar", "Morocco", "Casablanca", "Arabic", "ar", "MAD", "ma"),
-    ("MN_ULAANBAATAR_mn", "Mongolia", "Ulaanbaatar", "Mongol", "mn", "MNT", "mn"),
-    ("MX_MEXICO_es", "Mexico", "Mexico City", "Espanol", "es", "MXN", "mx"),
-    ("NG_LAGOS_en", "Nigeria", "Lagos", "English", "en", "NGN", "ng"),
-    ("NL_AMSTERDAM_nl", "Netherlands", "Amsterdam", "Nederlands", "nl", "EUR", "nl"),
-    ("NZ_AUCKLAND_en", "New Zealand", "Auckland", "English", "en", "NZD", "nz"),
-    ("PL_WARSAW_pl", "Poland", "Warsaw", "Polski", "pl", "PLN", "pl"),
-    ("PT_LISBON_pt", "Portugal", "Lisbon", "Portugues", "pt", "EUR", "pt"),
-    ("RO_BUCHAREST_ro", "Romania", "Bucharest", "Romana", "ro", "RON", "ro"),
-    ("RU_MOSCOW_ru", "Russia", "Moscow", "Russian", "ru", "RUB", "ru"),
-    ("RU_STPETERSBURG_ru", "Russia", "St. Petersburg", "Russian", "ru", "RUB", "ru"),
-    ("SN_DAKAR_fr", "Senegal", "Dakar", "Francais", "fr", "XOF", "sn"),
-    ("SV_STOCKHOLM_sv", "Sweden", "Stockholm", "Svenska", "sv", "SEK", "se"),
-    ("TH_BANGKOK_th", "Thailand", "Bangkok", "Thai", "th", "THB", "th"),
-    ("TN_TUNIS_ar", "Tunisia", "Tunis", "Arabic", "ar", "TND", "tn"),
-    ("TR_NATIONAL_tr", "Turkiye", "National", "Turkce", "tr", "TRY", "tr"),
-    ("TZ_DARESSALAAM_en", "Tanzania", "Dar es Salaam", "English", "en", "TZS", "tz"),
-    ("UG_KAMPALA_en", "Uganda", "Kampala", "English", "en", "UGX", "ug"),
-    ("USA_USD_en", "United States", "National", "English", "en", "USD", "us"),
-    ("VI_HANOI_vi", "Vietnam", "Hanoi", "Tieng Viet", "vi", "VND", "vn"),
-    ("ZA_JOHANNESBURG_en", "South Africa", "Johannesburg", "English", "en", "ZAR", "za"),
-    ("ZH_CHINA_zh", "China", "National", "Chinese", "zh", "CNY", "cn"),
+
 )
 
 #: The 48 markets every national base can be repriced into.
@@ -428,175 +334,10 @@ def _national(
 # ── Eight authentic national bases (each bundled, single home market) ────────
 # Position counts are the real, deduplicated work-item counts of the bundled
 # parquets (verified against the loaded relational store).
-_NATIONAL_FAMILIES: tuple[BaseFamily, ...] = (
-    _national(
-        "china",
-        "China (Dinge)",
-        "Dinge",
-        "China",
-        "cn",
-        "Authentic Chinese base built from the official Dinge norm system.",
-        region="ZH_CHINA",
-        market="China",
-        language="Chinese",
-        lang_code="zh",
-        currency="CNY",
-        flag="cn",
-        positions=10486,
-        base_folder="Asia-China-Dinge",
-        file_token="ZH_CHINA",
-        catalog_token="ZH_CHINA",
-        repriceable_markets=49,
-    ),
-    _national(
-        "turkey",
-        "Turkiye (Birim Fiyat)",
-        "Birim Fiyat",
-        "Turkiye",
-        "tr",
-        "Authentic Turkish base built from the official Birim Fiyat unit-price list.",
-        region="TR_NATIONAL",
-        market="Turkiye",
-        language="Turkce",
-        lang_code="tr",
-        currency="TRY",
-        flag="tr",
-        positions=22494,
-        base_folder="Europe-Turkey-Birim-Fiyat",
-        file_token="TR",
-        catalog_token="TR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "brazil",
-        "Brazil (SINAPI)",
-        "SINAPI",
-        "Brazil",
-        "br",
-        "Authentic Brazilian base built from the official SINAPI reference system.",
-        region="BR_NATIONAL",
-        market="Brazil",
-        language="Portugues",
-        lang_code="pt",
-        currency="BRL",
-        flag="br",
-        positions=9723,
-        base_folder="SouthAmerica-Brazil-SINAPI",
-        file_token="BR",
-        catalog_token="BR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "spain",
-        "Spain (BCCA)",
-        "BCCA",
-        "Spain",
-        "es",
-        "Authentic Spanish base built from the BCCA construction cost database.",
-        region="ES_ANDALUCIA",
-        market="Spain (Andalucia)",
-        language="Espanol",
-        lang_code="es",
-        currency="EUR",
-        flag="es",
-        positions=6453,
-        base_folder="Europe-Spain-BCCA",
-        file_token="ES_ANDALUCIA",
-        catalog_token="ES_ANDALUCIA",
-        repriceable_markets=49,
-    ),
-    _national(
-        "italy",
-        "Italy (Prezzario Toscana)",
-        "Prezzario Regione Toscana",
-        "Italy",
-        "it",
-        "Authentic Italian base built from the Prezzario Regione Toscana.",
-        region="IT_TOSCANA",
-        market="Italy (Toscana)",
-        language="Italiano",
-        lang_code="it",
-        currency="EUR",
-        flag="it",
-        positions=5836,
-        base_folder="Europe-Italy-Prezzario-Toscana",
-        file_token="IT_TOSCANA",
-        catalog_token="IT_TOSCANA",
-        repriceable_markets=49,
-        # The 2026 edition, as bundled (TOS26_ codes). Regione Toscana
-        # publishes it as open data; the dati.gov.it catalogue record of the
-        # 2026 list states CC BY 4.0, which asks for this attribution.
-        attribution="Regione Toscana, Prezzario dei Lavori Pubblici della Toscana, edizione 2026",
-        licence="CC BY 4.0",
-    ),
-    _national(
-        "greece",
-        "Greece (GGDE)",
-        "GGDE",
-        "Greece",
-        "gr",
-        "Authentic Greek base built from the official GGDE analytical prices.",
-        region="GR_NATIONAL",
-        market="Greece",
-        language="Ellinika",
-        lang_code="el",
-        currency="EUR",
-        flag="gr",
-        positions=2647,
-        base_folder="Europe-Greece-GGDE",
-        file_token="GR",
-        catalog_token="GR",
-        repriceable_markets=49,
-    ),
-    _national(
-        "vietnam",
-        "Vietnam (Dinh Muc)",
-        "Dinh Muc",
-        "Vietnam",
-        "vn",
-        "Authentic Vietnamese coefficient base from the official Dinh Muc norms; "
-        "estimable by applying a market resource price sheet.",
-        region="VN_NATIONAL",
-        market="Vietnam",
-        language="Tieng Viet",
-        lang_code="vi",
-        currency="VND",
-        flag="vn",
-        positions=4299,
-        base_folder="Asia-Vietnam-Dinh-Muc",
-        file_token="VN",
-        catalog_token="VN",
-        coefficient=True,
-        repriceable_markets=49,
-        # Home-only: Vietnam's resource_code is the (translated) resource NAME,
-        # not a stable code, so a market reprice would not join (prices -> 0).
-        has_market_reprice=False,
-    ),
-    _national(
-        "indonesia",
-        "Indonesia (AHSP)",
-        "AHSP",
-        "Indonesia",
-        "id",
-        "Authentic Indonesian coefficient base from the official AHSP norms; "
-        "estimable by applying a market resource price sheet.",
-        region="ID_NATIONAL",
-        market="Indonesia",
-        language="Bahasa Indonesia",
-        lang_code="id",
-        currency="IDR",
-        flag="id",
-        positions=2784,
-        base_folder="Asia-Indonesia-AHSP",
-        file_token="ID",
-        catalog_token="ID",
-        coefficient=True,
-        repriceable_markets=49,
-    ),
-)
+_NATIONAL_FAMILIES: tuple[BaseFamily, ...] = ()
 
 #: All base families, global first, then the national bases largest-first.
-BASE_FAMILIES: tuple[BaseFamily, ...] = (_GLOBAL_FAMILY, *_NATIONAL_FAMILIES)
+BASE_FAMILIES: tuple[BaseFamily, ...] = (_GLOBAL_FAMILY,)
 
 
 # ── Lookups shared by both routers ──────────────────────────────────────────
