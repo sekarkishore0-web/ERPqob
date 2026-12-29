@@ -325,7 +325,10 @@ This is the most common reason to fork, so here is where regional behaviour actu
 This India-focused distribution ships one backend regional pack: `india_pack`, under
 `backend/app/modules/india_pack/`. The separate `packs/india-cpwd` add-on provides
 CPWD-specific workflows. The India pack declares its currency, date and number formats,
-Indian standards, metric measurement system and ISO 3166-1 country code (`IN`). Shared
+Indian standards, metric measurement system and ISO 3166-1 country code (`IN`). The backend
+cost-base and marketplace registries are also India-only: they expose the Mumbai INR/English
+CWICR market, its India resource catalogue and vector index, and no foreign-market or foreign
+demo-project entries. Shared
 country/language infrastructure and generic industry packs are separate and remain available.
 
 `backend/app/core/regional_packs.py` resolves a project to its pack at runtime. Read its
