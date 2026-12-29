@@ -384,16 +384,17 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
   ...readPreferences(),
 
   setPreference: (key, value) => {
-    const next = { ...readPreferences(), [key]: value };
+    const safeValue = key === 'currency' || key === 'defaultCurrency' ? 'INR' : key === 'measurementSystem' ? 'metric' : key === 'numberLocale' ? 'en-IN' : value;
+    const next = { ...readPreferences(), [key]: safeValue };
     persist(next);
-    set({ [key]: value });
+    set({ [key]: safeValue });
   },
 
   setPreferences: (updates) => {
     const current = get();
-    const next = { ...current, ...updates };
+    const next = { ...current, ...updates, currency: 'INR', defaultCurrency: 'INR', measurementSystem: 'metric', numberLocale: 'en-IN' };
     persist(next);
-    set(updates);
+    set({ ...updates, currency: 'INR', defaultCurrency: 'INR', measurementSystem: 'metric', numberLocale: 'en-IN' });
   },
 
   resetPreferences: () => {
@@ -416,10 +417,10 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       if (mappedLocale) updates.numberLocale = mappedLocale;
       // An empty currency_code means "not chosen" on the account; only a real
       // ISO-4217 code overrides the local currency.
-      if (r.currency_code && /^[A-Z]{3}$/.test(r.currency_code)) {
-        updates.currency = r.currency_code;
-        updates.defaultCurrency = r.currency_code;
-      }
+      updates.currency = 'INR';
+      updates.defaultCurrency = 'INR';
+      updates.measurementSystem = 'metric';
+      updates.numberLocale = 'en-IN';
       if (Object.keys(updates).length === 0) return;
       // Write through to localStorage AND state, reusing the existing setter so
       // the persisted cache and the in-memory store stay in lockstep.
