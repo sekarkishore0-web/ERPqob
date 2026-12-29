@@ -326,12 +326,11 @@ the tree in front of you, so the check you run before pushing is the one that co
 
 This is the most common reason to fork, so here is where regional behaviour actually lives.
 
-Regional packs are the main mechanism. There are 13 of them, directories matching
-`backend/app/modules/*_pack/`: `asia_pac_pack`, `china_pack`, `dach_pack`, `india_pack`,
-`latam_pack`, `mexico_pack`, `middle_east_pack`, `russia_pack`, `sa_pack`, `uk_pack`,
-`us_ca_pack`, `us_pack` and `us_tx_pack`. A pack declares what a market expects: its currency,
-its date and number formats, the standards it uses, its measurement system, and the ISO 3166-1
-alpha-2 country codes it claims.
+This India-focused distribution ships one backend regional pack: `india_pack`, under
+`backend/app/modules/india_pack/`. The separate `packs/india-cpwd` add-on provides
+CPWD-specific workflows. The India pack declares its currency, date and number formats,
+Indian standards, metric measurement system and ISO 3166-1 country code (`IN`). Shared
+country/language infrastructure and generic industry packs are separate and remain available.
 
 `backend/app/core/regional_packs.py` resolves a project to its pack at runtime. Read its
 docstring before adding a pack, because the resolution rules are deliberately conservative and
