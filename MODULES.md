@@ -546,3 +546,13 @@ If you scaffold a module on behalf of a user:
 - If a module needs a new translation key, add the English fallback to
   `i18n-fallbacks.ts` in every locale block you touch. Never leave a raw
   English string in TSX code.
+
+
+## Regional pack scope
+
+This distribution ships the India regional pack only. The supported regional
+configuration is `india_pack`, with the separate India CPWD standards add-on
+under `packs/india-cpwd`. Other country-specific packs are not part of the
+India-focused product configuration. Shared ERP modules, global country and
+language infrastructure, currency utilities, and generic industry packs remain
+available and must not be treated as regional packs.
