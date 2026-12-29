@@ -44,7 +44,7 @@ const TIMEZONES = [
 const PAPER_SIZES = [
   { value: 'A4', label: 'A4 (210 x 297 mm)' },
   { value: 'A3', label: 'A3 (297 x 420 mm)' },
-] as const;;
+] as const;
 
 /** The unset paper size, matching `AUTO` in `app/core/paper_size.py`. */
 const PAPER_SIZE_AUTO = 'auto';
