@@ -97,7 +97,7 @@ export const COUNTRY_PACKS: CountryPack[] = [
 export type CountryPackId = (typeof COUNTRY_PACKS)[number]['id'];
 
 /**
- * The default Country Pack (United States) — a guaranteed-present fallback so
+ * The default Country Pack (India) — a guaranteed-present fallback so
  * callers never have to handle ``undefined`` from an empty list under
  * ``noUncheckedIndexedAccess``.
  */
@@ -106,7 +106,7 @@ export const DEFAULT_COUNTRY_PACK: CountryPack = COUNTRY_PACKS[0] ?? {
   labelKey: 'onboarding.pack_in',
   labelDefault: 'India',
   flagId: 'in',
-  locale: 'hi',
+  locale: 'en',
   region: 'HI_MUMBAI',
   demoId: 'govt-building-delhi',
   classification: 'CWICR',
