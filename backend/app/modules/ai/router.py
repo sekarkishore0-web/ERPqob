@@ -1030,7 +1030,6 @@ async def advisor_chat(
         "ru": "Russian",
         "zh": "Chinese",
         "ar": "Arabic",
-        "hi": "Hindi",
         "tr": "Turkish",
         "it": "Italian",
         "nl": "Dutch",
