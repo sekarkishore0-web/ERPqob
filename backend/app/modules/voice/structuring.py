@@ -308,7 +308,6 @@ _LANGUAGE_NAMES: dict[str, str] = {
     "hu": "Hungarian",
     "el": "Greek",
     "he": "Hebrew",
-    "hi": "Hindi",
     "id": "Indonesian",
     "vi": "Vietnamese",
 }
