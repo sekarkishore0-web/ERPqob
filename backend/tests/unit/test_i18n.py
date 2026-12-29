@@ -57,11 +57,9 @@ class TestSupportedLocales:
     def test_en_is_first(self):
         assert SUPPORTED_LOCALES[0] == "en"
 
-    def test_de_is_present(self):
-        assert "de" in SUPPORTED_LOCALES
-
-    def test_ru_is_present(self):
-        assert "ru" in SUPPORTED_LOCALES
+    def test_english_is_the_only_supported_locale(self):
+        assert SUPPORTED_LOCALES == ["en"]
+        assert LOCALE_NAMES == {"en": "English"}
 
     def test_all_locales_are_wellformed_language_codes(self):
         """This read ``len(locale) == 2``, and Filipino is spelled fil.
@@ -105,8 +103,6 @@ class TestLocaleNames:
     def test_en_name_is_english(self):
         assert LOCALE_NAMES["en"] == "English"
 
-    def test_de_name_is_deutsch(self):
-        assert LOCALE_NAMES["de"] == "Deutsch"
 
 
 # ── _flatten_dict ────────────────────────────────────────────────────────────
