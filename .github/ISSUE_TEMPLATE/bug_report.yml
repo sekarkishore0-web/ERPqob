@@ -127,7 +127,7 @@ body:
     id: language
     attributes:
       label: App Language
-      description: Which language was the app set to when the bug occurred?
+      description: The application interface is English-only.
       options:
         - English
         - English (UK)
@@ -143,7 +143,6 @@ body:
         - Русский (Russian)
         - 中文 (Chinese)
         - العربية (Arabic)
-        - हिन्दी (Hindi)
         - Türkçe (Turkish)
         - Italiano (Italian)
         - Nederlands (Dutch)
