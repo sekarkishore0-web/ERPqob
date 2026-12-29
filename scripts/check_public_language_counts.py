@@ -103,7 +103,7 @@ RULES = [
     ),
     Rule(
         "entries in the language list",
-        r"(?<![\d.,])(\d+) entries in the `SUPPORTED_LANGUAGES`",
+        r"(?<![\d.,])(\d+) entr(?:y|ies) in the `SUPPORTED_LANGUAGES`",
         "offered",
         1,
     ),
