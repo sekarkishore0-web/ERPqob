@@ -796,20 +796,7 @@ export const RESOURCE_TYPE_BADGE: Record<string, { bg: string; label: string }> 
  * no FX configured render with a "no FX" warning badge — the value
  * itself is preserved in the resource's own currency.
  */
-export const COMMON_CURRENCIES: readonly string[] = [
-  // Most-used global trade currencies first
-  'USD', 'EUR', 'GBP', 'CHF', 'JPY', 'CNY',
-  // Major regional currencies
-  'CAD', 'AUD', 'NZD', 'SGD', 'HKD', 'KRW',
-  // Emerging-market & commodity currencies
-  'INR', 'BRL', 'MXN', 'ZAR', 'TRY', 'RUB',
-  // EU non-euro
-  'PLN', 'CZK', 'HUF', 'SEK', 'NOK', 'DKK', 'RON',
-  // Middle East
-  'AED', 'SAR', 'QAR', 'ILS',
-  // SE Asia
-  'THB', 'IDR', 'MYR', 'PHP', 'VND',
-];
+export const COMMON_CURRENCIES: readonly string[] = ['INR'];
 
 /** ISO 4217 → symbol map for the resource currency badge. */
 export const CURRENCY_SYMBOL: Record<string, string> = {

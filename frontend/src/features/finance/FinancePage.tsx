@@ -316,7 +316,7 @@ const COMMON_CURRENCIES = [
   // the picker still allowed entering BRL via the project-currency
   // injection below, but having it in the shortlist saves the click and
   // signals first-class support.
-  'EUR', 'USD', 'GBP', 'CHF', 'BRL', 'PLN', 'CZK', 'SEK', 'NOK', 'DKK', 'AED', 'SAR',
+  'INR',
 ] as const;
 
 function currencyOptions(active: string): string[] {

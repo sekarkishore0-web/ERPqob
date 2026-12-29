@@ -2965,7 +2965,7 @@ function CreateCostItemModal({
                 className="h-9 w-full rounded-lg border border-border bg-surface-primary px-2 text-sm focus:outline-none focus:ring-2 focus:ring-oe-blue"
               >
                 <option value="">{t('costs_catalogs.currency_not_set', { defaultValue: 'Not set' })}</option>
-                {['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'AED', 'RUB', 'CNY', 'INR', 'BRL'].map((c) => (
+                {['INR'].map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>
