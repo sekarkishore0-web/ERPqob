@@ -689,6 +689,16 @@ MARKETPLACE_MODULES += [
     ),
 ]
 
+# India-only distribution: keep shared ERP capabilities, but expose no foreign
+# country databases, resource catalogues, vector indexes or demo projects.
+MARKETPLACE_MODULES[:] = [
+    module for module in MARKETPLACE_MODULES
+    if (
+        module.category in {"converter", "analytics", "language"}
+        or module.id in {"cwicr-hi-mumbai", "catalog-hi-mumbai", "vector-hi-mumbai"}
+    )
+]
+
 # Index by id for fast lookup
 _MODULES_BY_ID: dict[str, MarketplaceModule] = {m.id: m for m in MARKETPLACE_MODULES}
 
