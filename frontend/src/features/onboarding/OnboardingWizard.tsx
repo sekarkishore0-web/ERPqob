@@ -318,7 +318,7 @@ function PackModulesLeftOnNote({ slug, onLeave }: { slug: string; onLeave: () =>
 // takes an exception only if it is recorded there with a reason.
 const LANG_TO_REGION: Record<string, string> = {
   de: 'HI_MUMBAI', fr: 'HI_MUMBAI', es: 'HI_MUMBAI', pt: 'HI_MUMBAI',
-  ru: 'HI_MUMBAI', zh: 'HI_MUMBAI', ar: 'HI_MUMBAI', hi: 'HI_MUMBAI',
+  ru: 'HI_MUMBAI', zh: 'HI_MUMBAI', ar: 'HI_MUMBAI',
   en: 'HI_MUMBAI', tr: 'HI_MUMBAI', it: 'HI_MUMBAI', ja: 'HI_MUMBAI',
   ko: 'HI_MUMBAI', nl: 'HI_MUMBAI', pl: 'HI_MUMBAI', cs: 'HI_MUMBAI',
   hr: 'HI_MUMBAI', sv: 'HI_MUMBAI', no: 'HI_MUMBAI', da: 'HI_MUMBAI',
