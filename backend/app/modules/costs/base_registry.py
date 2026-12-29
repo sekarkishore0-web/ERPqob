@@ -1,29 +1,10 @@
 # DDC-CWICR-OE: DataDrivenConstruction · OpenConstructionERP
 # Copyright (c) 2026 Artem Boiko / DataDrivenConstruction
-"""Single source of truth for the CWICR cost-base catalog.
+"""Single source of truth for the India-only CWICR cost-base catalog.
 
-The public DDC CWICR data repository publishes nine cost-base families. One of
-them, the global CWICR base (derived from the GESN / FER / TER norm structure),
-is fully built out: its work-item catalogue is localized and repriced into 30
-markets and nine languages, and each market ships a complete work-item parquet.
-The other eight are authentic national bases built directly from each country's
-official norm system (China Dinge, Turkey Birim Fiyat, Brazil SINAPI, Spain
-BCCA, Italy Prezzario Regione Toscana, Greece GGDE, Vietnam Dinh Muc, Indonesia
-AHSP); each ships one full home-market work-item base.
-
-This module is the one place that knows, for every loadable base, its platform
-region id, the GitHub path of its work-item parquet, the folder holding its
-resource-catalog CSV, and the work-item ("position") count shown in the base
-browser before anything is loaded. Both the cost-item loader
-(``app.modules.costs.router``) and the resource-catalog loader
-(``app.modules.catalog.router``) resolve their GitHub download paths from here,
-and the ``GET /api/v1/costs/base-catalog`` endpoint serializes it, so the three
-user surfaces (import page, database setup, onboarding) never drift apart.
-
-The repository was restructured so every market parquet now lives nested under
-its national-base parent folder. Keeping the paths here, generated once, means a
-future restructure is a one-file change rather than a hunt through three
-hardcoded frontend arrays and two backend maps.
+Only the India Mumbai market variant is exposed. The shared CWICR item
+structure is retained for compatibility with common estimation workflows;
+foreign market variants and national cost-base families are not registered.
 """
 
 from __future__ import annotations
@@ -204,39 +185,9 @@ class MarketCatalog:
 
 # ── Global CWICR base: 30 full-work-item markets ────────────────────────────
 # (region, XX folder, market, city, language label, lang code, currency, flag)
-_GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = tuple(
-    row for row in (
-    ("USA_USD", "US", "United States", "New York", "English", "en", "USD", "us"),
-    ("UK_GBP", "UK", "United Kingdom", "London", "English", "en", "GBP", "gb"),
-    ("DE_BERLIN", "DE", "Germany / DACH", "Berlin", "Deutsch", "de", "EUR", "de"),
-    ("ENG_TORONTO", "EN", "Canada / International", "Toronto", "English", "en", "CAD", "ca"),
-    ("FR_PARIS", "FR", "France", "Paris", "Francais", "fr", "EUR", "fr"),
-    ("SP_BARCELONA", "ES", "Spain / Latin America", "Barcelona", "Espanol", "es", "EUR", "es"),
-    ("PT_SAOPAULO", "PT", "Brazil / Portugal", "Sao Paulo", "Portugues", "pt", "BRL", "br"),
-    ("RU_STPETERSBURG", "RU", "Russia / CIS", "St. Petersburg", "Russian", "ru", "RUB", "ru"),
-    ("AR_DUBAI", "AR", "Middle East / Gulf", "Dubai", "Arabic", "ar", "AED", "ae"),
+_GLOBAL_MARKETS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
     ("HI_MUMBAI", "HI", "India / South Asia", "Mumbai", "English", "en", "INR", "in"),
-    ("AU_SYDNEY", "AU", "Australia", "Sydney", "English", "en", "AUD", "au"),
-    ("NZ_AUCKLAND", "NZ", "New Zealand", "Auckland", "English", "en", "NZD", "nz"),
-    ("IT_ROME", "IT", "Italy", "Rome", "Italiano", "it", "EUR", "it"),
-    ("NL_AMSTERDAM", "NL", "Netherlands", "Amsterdam", "Nederlands", "nl", "EUR", "nl"),
-    ("PL_WARSAW", "PL", "Poland", "Warsaw", "Polski", "pl", "PLN", "pl"),
-    ("CS_PRAGUE", "CS", "Czech Republic", "Prague", "Cestina", "cs", "CZK", "cz"),
-    ("HR_ZAGREB", "HR", "Croatia", "Zagreb", "Hrvatski", "hr", "EUR", "hr"),
-    ("BG_SOFIA", "BG", "Bulgaria", "Sofia", "Balgarski", "bg", "BGN", "bg"),
-    ("RO_BUCHAREST", "RO", "Romania", "Bucharest", "Romana", "ro", "RON", "ro"),
-    ("SV_STOCKHOLM", "SV", "Sweden", "Stockholm", "Svenska", "sv", "SEK", "se"),
-    ("JA_TOKYO", "JA", "Japan", "Tokyo", "Nihongo", "ja", "JPY", "jp"),
-    ("KO_SEOUL", "KO", "South Korea", "Seoul", "Hangugeo", "ko", "KRW", "kr"),
-    ("TH_BANGKOK", "TH", "Thailand", "Bangkok", "Thai", "th", "THB", "th"),
-    ("VI_HANOI", "VI", "Vietnam", "Hanoi", "Tieng Viet", "vi", "VND", "vn"),
-    ("ID_JAKARTA", "ID", "Indonesia", "Jakarta", "Bahasa Indonesia", "id", "IDR", "id"),
-    ("MX_MEXICOCITY", "MX", "Mexico", "Mexico City", "Espanol", "es", "MXN", "mx"),
-    ("ZA_JOHANNESBURG", "ZA", "South Africa", "Johannesburg", "English", "en", "ZAR", "za"),
-    ("NG_LAGOS", "NG", "Nigeria", "Lagos", "English", "en", "NGN", "ng"),
-    ("ZH_SHANGHAI", "ZH", "China", "Shanghai", "Chinese", "zh", "CNY", "cn"),
-    ("TR_ISTANBUL", "TR", "Turkiye", "Istanbul", "Turkce", "tr", "TRY", "tr"),
-    ) if row[0] == "HI_MUMBAI"
+
 )
 
 
@@ -280,57 +231,9 @@ _GLOBAL_FAMILY = BaseFamily(
 # read from each market CSV's ``currency`` column (not guessed); flags use the
 # ISO country prefix, overridden only where the prefix is not the ISO code
 # (USA->us, ZH->cn, VI->vn, SV->se); language/city/lang_code come from the token.
-_MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = tuple(
-    row for row in (
-    ("AE_DUBAI_ar", "United Arab Emirates", "Dubai", "Arabic", "ar", "AED", "ae"),
-    ("AO_LUANDA_pt", "Angola", "Luanda", "Portugues", "pt", "AOA", "ao"),
-    ("AR_BUENOSAIRES_es", "Argentina", "Buenos Aires", "Espanol", "es", "ARS", "ar"),
-    ("AT_VIENNA_de", "Austria", "Vienna", "Deutsch", "de", "EUR", "at"),
-    ("AU_SYDNEY_en", "Australia", "Sydney", "English", "en", "AUD", "au"),
-    ("BG_SOFIA_bg", "Bulgaria", "Sofia", "Balgarski", "bg", "BGN", "bg"),
-    ("BR_SAOPAULO_pt", "Brazil", "Sao Paulo", "Portugues", "pt", "BRL", "br"),
-    ("CA_TORONTO_en", "Canada", "Toronto", "English", "en", "CAD", "ca"),
-    ("CH_ZURICH_de", "Switzerland", "Zurich", "Deutsch", "de", "CHF", "ch"),
-    ("CI_ABIDJAN_fr", "Cote d'Ivoire", "Abidjan", "Francais", "fr", "XOF", "ci"),
-    ("CM_DOUALA_fr", "Cameroon", "Douala", "Francais", "fr", "XAF", "cm"),
-    ("CZ_PRAGUE_cs", "Czech Republic", "Prague", "Cestina", "cs", "CZK", "cz"),
-    ("DE_BERLIN_de", "Germany", "Berlin", "Deutsch", "de", "EUR", "de"),
-    ("DE_MUNICH_de", "Germany", "Munich", "Deutsch", "de", "EUR", "de"),
-    ("EG_CAIRO_ar", "Egypt", "Cairo", "Arabic", "ar", "EGP", "eg"),
-    ("ES_MADRID_es", "Spain", "Madrid", "Espanol", "es", "EUR", "es"),
-    ("FR_PARIS_fr", "France", "Paris", "Francais", "fr", "EUR", "fr"),
-    ("GB_LONDON_en", "United Kingdom", "London", "English", "en", "GBP", "gb"),
-    ("GH_ACCRA_en", "Ghana", "Accra", "English", "en", "GHS", "gh"),
-    ("HR_ZAGREB_hr", "Croatia", "Zagreb", "Hrvatski", "hr", "EUR", "hr"),
-    ("ID_JAKARTA_id", "Indonesia", "Jakarta", "Bahasa Indonesia", "id", "IDR", "id"),
+_MARKET_ROWS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     ("IN_MUMBAI_en", "India", "Mumbai", "English", "en", "INR", "in"),
-    ("IT_ROME_it", "Italy", "Rome", "Italiano", "it", "EUR", "it"),
-    ("JP_TOKYO_ja", "Japan", "Tokyo", "Nihongo", "ja", "JPY", "jp"),
-    ("KE_NAIROBI_en", "Kenya", "Nairobi", "English", "en", "KES", "ke"),
-    ("KR_SEOUL_ko", "South Korea", "Seoul", "Hangugeo", "ko", "KRW", "kr"),
-    ("MA_CASABLANCA_ar", "Morocco", "Casablanca", "Arabic", "ar", "MAD", "ma"),
-    ("MN_ULAANBAATAR_mn", "Mongolia", "Ulaanbaatar", "Mongol", "mn", "MNT", "mn"),
-    ("MX_MEXICO_es", "Mexico", "Mexico City", "Espanol", "es", "MXN", "mx"),
-    ("NG_LAGOS_en", "Nigeria", "Lagos", "English", "en", "NGN", "ng"),
-    ("NL_AMSTERDAM_nl", "Netherlands", "Amsterdam", "Nederlands", "nl", "EUR", "nl"),
-    ("NZ_AUCKLAND_en", "New Zealand", "Auckland", "English", "en", "NZD", "nz"),
-    ("PL_WARSAW_pl", "Poland", "Warsaw", "Polski", "pl", "PLN", "pl"),
-    ("PT_LISBON_pt", "Portugal", "Lisbon", "Portugues", "pt", "EUR", "pt"),
-    ("RO_BUCHAREST_ro", "Romania", "Bucharest", "Romana", "ro", "RON", "ro"),
-    ("RU_MOSCOW_ru", "Russia", "Moscow", "Russian", "ru", "RUB", "ru"),
-    ("RU_STPETERSBURG_ru", "Russia", "St. Petersburg", "Russian", "ru", "RUB", "ru"),
-    ("SN_DAKAR_fr", "Senegal", "Dakar", "Francais", "fr", "XOF", "sn"),
-    ("SV_STOCKHOLM_sv", "Sweden", "Stockholm", "Svenska", "sv", "SEK", "se"),
-    ("TH_BANGKOK_th", "Thailand", "Bangkok", "Thai", "th", "THB", "th"),
-    ("TN_TUNIS_ar", "Tunisia", "Tunis", "Arabic", "ar", "TND", "tn"),
-    ("TR_NATIONAL_tr", "Turkiye", "National", "Turkce", "tr", "TRY", "tr"),
-    ("TZ_DARESSALAAM_en", "Tanzania", "Dar es Salaam", "English", "en", "TZS", "tz"),
-    ("UG_KAMPALA_en", "Uganda", "Kampala", "English", "en", "UGX", "ug"),
-    ("USA_USD_en", "United States", "National", "English", "en", "USD", "us"),
-    ("VI_HANOI_vi", "Vietnam", "Hanoi", "Tieng Viet", "vi", "VND", "vn"),
-    ("ZA_JOHANNESBURG_en", "South Africa", "Johannesburg", "English", "en", "ZAR", "za"),
-    ("ZH_CHINA_zh", "China", "National", "Chinese", "zh", "CNY", "cn"),
-    ) if row[0] == "IN_MUMBAI_en"
+
 )
 
 #: The 48 markets every national base can be repriced into.
