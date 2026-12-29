@@ -84,7 +84,7 @@ const DEFAULTS: Preferences = {
   currency: 'INR',
   measurementSystem: 'metric',
   dateFormat: 'auto',
-  numberLocale: 'auto',
+  numberLocale: 'en-IN',
   defaultCurrency: 'INR',
 };
 
