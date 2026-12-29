@@ -348,7 +348,7 @@ interface CWICRDatabase {
 }
 
 const CWICR_DATABASES: CWICRDatabase[] = [
-  { id: 'HI_MUMBAI', name: 'India', city: 'Mumbai', lang: 'Hindi', currency: 'INR', flagId: 'in' },
+  { id: 'HI_MUMBAI', name: 'India', city: 'Mumbai', lang: 'English', currency: 'INR', flagId: 'in' },
 
 ];
 
