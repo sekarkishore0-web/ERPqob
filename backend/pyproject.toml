@@ -172,7 +172,7 @@ dependencies = [
     # BIM Hub DAE-to-GLB conversion silently degrades to serving the larger raw
     # DAE. Required so the GLB path actually runs.
     "pycollada>=0.8,<1",
-    "ezdxf>=0.18.0,<2",
+    "ezdxf>=1.4.5,<2",
     # Point-cloud viewing works out of the box for the open LAS/LAZ/COPC family:
     # laspy reads LAS, the lazrs backend decompresses LAZ/COPC, and both feed the
     # server-side decimator (app/modules/pointcloud/decode.py) that hands the
