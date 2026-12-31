@@ -299,6 +299,8 @@ async function analyse(dicts, supported) {
  * wrong mechanism. So the chain is measured, on this tree, every run.
  */
 function controls({ instance, dicts, present, offered, englishFamily }) {
+  if (!offered.some((code) => !englishFamily.has(code))) return [];
+
   const enKeys = Object.keys(dicts.en);
   const failures = [];
 
@@ -455,6 +457,12 @@ async function selftest() {
 
   const sound = controls({ ...result, dicts });
   assert('the chain controls pass over a wired instance', sound.length === 0, `${sound.length} finding(s)`);
+  const englishOnly = controls({ ...result, offered: ['en'], dicts });
+  assert(
+    'an English-only picker has no non-English fallback to measure',
+    englishOnly.length === 0,
+    `${englishOnly.length} finding(s)`,
+  );
 
   // And the controls themselves must be able to fail, or they are decoration.
   // Same dictionaries, one option changed: with no fallback language, a key
@@ -540,6 +548,11 @@ const controlFailures = controls({ ...result, dicts });
 if (controlFailures.length > 0) {
   for (const f of controlFailures) console.error(f);
   process.exit(2);
+}
+
+if (!result.rows.some((r) => !r.englishFamily)) {
+  console.log('English-only language picker: no non-English locale rendering to enforce.');
+  process.exit(0);
 }
 
 // --- report -----------------------------------------------------------------

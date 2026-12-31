@@ -90,14 +90,19 @@ RULES = [
     Rule("shields badge", r"/badge/languages-(\d+)-", "offered", 1),
     Rule("headline stat cell", r"<b>(\d+)</b><br/><sub>languages?</sub>", "offered", 1),
     Rule("comparison table row", r"<b>UI languages</b>.*?<b>(\d+)</b>", "offered", 1),
-    Rule("prose count of languages", r"(?<![\d.,])(\d+) languages\b", "offered", 3),
+    Rule(
+        "prose count of languages",
+        r"(?<![\d.,])(?<!backend serves )(\d+)\s+(?:supported application )?languages?\b",
+        "offered",
+        1,
+    ),
     # The README stack rows stopped counting locale files and the picker in
     # c17f3cf6c (the interface is English-only now, which the prose rule reads), so
     # one claim of each is left, in DEVELOPING.md.
     Rule("count of locale bundles", r"(?<![\d.,])(\d+) locale files\b", "files", 1),
     Rule(
         "offered in the picker",
-        r"(?<![\d.,])(\d+)(?: of them)? offered\b",
+        r"(?<![\d.,])(\d+)(?: of them)?(?: offered| entr(?:y|ies) in the `SUPPORTED_LANGUAGES`)",
         "offered",
         1,
     ),
@@ -107,7 +112,12 @@ RULES = [
         "offered",
         1,
     ),
-    Rule("distinct languages", r"(?<![\d.,])(\d+) distinct\s+languages\b", "base", 1),
+    Rule(
+        "distinct languages",
+        r"(?<![\d.,])(\d+)(?: distinct(?: application)?| supported application)\s+languages?\b",
+        "base",
+        1,
+    ),
 ]
 
 
@@ -242,6 +252,8 @@ SELF_TEST_DOC = """\
 The interface ships in 7 languages, and there are 9 locale files, 7 of them offered.
 There are 7 entries in the `SUPPORTED_LANGUAGES` list and 5 distinct languages.
 Full UI translation: English, German, and 4 more.
+The application UI offers 1 language, the backend serves 1 language to UI requests.
+There is 1 entry in the `SUPPORTED_LANGUAGES` list and 1 supported application language.
 """
 
 
@@ -262,11 +274,11 @@ def self_test() -> int:
         "shields badge": [7],
         "headline stat cell": [7],
         "comparison table row": [7],
-        "prose count of languages": [7],
+        "prose count of languages": [7, 1, 1],
         "count of locale bundles": [9],
-        "offered in the picker": [7],
-        "entries in the language list": [7],
-        "distinct languages": [5],
+        "offered in the picker": [7, 7, 1],
+        "entries in the language list": [7, 1],
+        "distinct languages": [5, 1],
     }
     if by_rule != expected:
         print(f"SELF-TEST FAIL: the rules read the fixture as {by_rule!r}, expected {expected!r}.")
