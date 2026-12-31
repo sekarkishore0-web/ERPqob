@@ -824,24 +824,22 @@ def test_the_near_miss_flag_describes_and_never_subtracts():
     assert all(r.symbol in counted for r in near), "a near miss fell out of the count it is supposed to stay in"
 
 
-def test_the_walk_caught_a_list_of_us_states_and_the_page_says_so():
-    """The measured example that made the annotation necessary.
+def test_a_covered_near_miss_is_named_on_the_page(monkeypatch, capsys):
+    """A covered registry is absent from the NO PROBE list, so name it here."""
+    census = cc.registry_census()
+    near = next(
+        (r for r in census.discovered if r.is_near_miss and r.symbol in census.covered),
+        None,
+    )
+    assert near is not None, "no covered near miss remains to verify the annotation"
 
-    us_pack's config carries FL, NY, TX and WA beside its country list, so the
-    shape rule reads six country-shaped tokens where the product means two. It
-    is worth pinning because a probe already covers this registry: it never
-    reaches the NO PROBE list, so before the near-miss section nothing on the
-    page mentioned it at all, and a reader had no way to learn that four of
-    those six were states. An unannotated pass would have carried the error
-    silently, which is the failure mode the whole task is about.
-    """
-    found = {r.symbol: r for r in registries.discover_registries()}
-    pack = found.get("app.modules.us_pack.config.PACK_CONFIG")
-    assert pack is not None, "the us pack config fell out of the walk"
-    assert {"FL", "NY", "TX", "WA"}.issubset(set(pack.non_iso)), pack.non_iso
-    assert pack.is_near_miss, f"{pack.iso_purity:.0%} ISO and not flagged; the reader is never told about the states"
-    assert pack.symbol in cc.covered_symbols(), (
-        "this registry is probed, which is what makes the annotation the only way to see it"
+    reporter = _reporter()
+    monkeypatch.setattr(sys, "argv", ["country_coverage.py", "DE", "--ignore-unprobed"])
+    assert reporter.main() == 0
+    out = capsys.readouterr().out
+    assert near.symbol in out, f"{near.symbol} is covered but not described on the page"
+    assert f"not countries: {', '.join(near.non_iso)}" in out, (
+        f"the non-country tokens for {near.symbol} are not named on the page"
     )
 
 

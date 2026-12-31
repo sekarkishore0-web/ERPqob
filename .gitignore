@@ -47,12 +47,14 @@ Thumbs.db
 # a name ending in .env, .env.* catches any suffix after .env.
 #
 # The negation is load-bearing, do not delete it. .env.* DOES match
-# .env.example, and the three tracked template files (.env.example,
-# backend/.env.example, deploy/docker/.env.example) are the only thing keeping
-# it from swallowing them. Verified with git check-ignore on all three.
+# .env.example, and the tracked template files (.env.example,
+# frontend/.env.production.example, backend/.env.example,
+# deploy/docker/.env.example) are the only thing keeping
+# it from swallowing them. Verified with git check-ignore on all four.
 *.env
 .env.*
 !.env.example
+!.env.*.example
 
 # Two files the running application writes, both holding live secrets: the
 # generated demo passwords from app/main.py _persist_demo_credentials, and the

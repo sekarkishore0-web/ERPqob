@@ -52,13 +52,14 @@ Arabia and Saturday. ``meetings.service._WEEKDAY_MAP`` keeps FR, SA and TH
 through any country filter, and ``bim_hub.ifc_processor._CONVERSION_BASED_FACTORS``
 keeps HR, IN and LB.
 
-Measured against the product's own shipped list of 198 codes, 12 of the 72
+Measured against the product's own shipped list of 198 codes, 13 of the 77
 registries this pass finds are under half ISO 3166, and one of them is why
-``iso_hits`` exists at all. ``us_pack.config.PACK_CONFIG`` carries FL, NY, TX
-and WA beside its country list, so the shape rule reads six country-shaped
-tokens where the product means two. A probe already covers that registry, so it
-never reaches the unprobed list, and before the annotation nothing anywhere on
-the page could have told a reader that four of the six were states. That is
+``iso_hits`` exists at all. ``india_pack.config.PACK_CONFIG`` carries Roman
+numerals from its standards data beside its country code, so the shape rule
+reads six country-shaped tokens where the product means one. A probe already
+covers that registry, so it never reaches the unprobed list, and before the
+annotation nothing anywhere on the page could have told a reader which tokens
+were not countries. That is
 this census's own defect one level in: not a country nobody answered for, but a
 token counted as a country by a rule that cannot see what it is.
 

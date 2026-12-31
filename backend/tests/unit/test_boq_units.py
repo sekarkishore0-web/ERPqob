@@ -370,9 +370,11 @@ def test_pack_discovery_found_the_packs() -> None:
     """Guard the gate itself: a discovery that silently found nothing would
     make every parametrized case below vacuous.
     """
+    from app.core.regional_packs import PACK_CONFIG_MODULES
+
     packs = {pack for pack, _, _ in _PACK_DEFAULT_UNITS}
-    assert len(packs) >= 10, f"expected every regional pack, found {sorted(packs)}"
-    assert "us_pack" in packs
+    expected = {module.rsplit(".", 1)[0].rsplit(".", 1)[-1] for module in PACK_CONFIG_MODULES}
+    assert packs == expected, f"expected configured regional packs {sorted(expected)}, found {sorted(packs)}"
     quantity_rows = [row for row in _PACK_DEFAULT_UNITS if row[1] in _QUANTITY_DIMENSIONS]
     assert len(quantity_rows) == 4 * len(packs)
 
@@ -393,25 +395,11 @@ def test_pack_dimensions_are_all_accounted_for() -> None:
     ids=[f"{row[0]}-{row[1]}" for row in _PACK_DEFAULT_UNITS if row[1] in _QUANTITY_DIMENSIONS],
 )
 def test_pack_default_quantity_units_resolve(pack: str, dimension: str, declared: str) -> None:
-    """Every pack's declared quantity default resolves to a canonical unit.
-
-    us_pack's ``weight: "lbs"`` is the case this was written for: it passed
-    through verbatim and formed its own bucket beside the canonical units
-    because the catalogue had no imperial mass entry.
-    """
+    """Every pack's declared quantity default resolves to a canonical unit."""
     normalised = normalise_unit(declared)
     assert normalised is not None, f"{pack}.{dimension} = {declared!r} has an unsafe shape"
     canonical = _SCRIPT_EQUIVALENTS.get(normalised, normalised)
     assert canonical in APPROVED_UNITS, f"{pack}.{dimension} = {declared!r} resolves to {normalised!r}, not a canonical"
-
-
-def test_us_pack_weight_default_resolves_to_the_pound() -> None:
-    """The specific regression: us_pack declares its weight default as
-    "lbs", which must now land on the pound canonical.
-    """
-    from app.modules.us_pack.config import PACK_CONFIG
-
-    assert normalise_unit(PACK_CONFIG["default_units"]["weight"]) == "lb"
 
 
 # ── A pack's own units must satisfy the rule that judges that pack ─────
@@ -421,12 +409,11 @@ def test_us_pack_weight_default_resolves_to_the_pound() -> None:
 # those are different questions. ``BOQUnitSystemConsistencyRule`` decides
 # whether a position belongs to the other system by set membership, and a
 # unit in neither set is silently ignored rather than flagged. So a pack
-# whose own declared units were missing from its own system's set made the
-# rule blind on exactly that market: us_pack's "sf" / "cf" and russia_pack's
-# Cyrillic spellings were all absent.
+# whose own declared units are missing from its own system's set makes the
+# rule blind on that market.
 #
-# Written as a property over every pack rather than as literals for the six
-# that were wrong, so a pack added later cannot reintroduce the defect.
+# Written as a property over every configured pack so a newly added regional
+# pack cannot reintroduce the defect.
 
 
 def _pack_measurement_systems() -> dict[str, str]:

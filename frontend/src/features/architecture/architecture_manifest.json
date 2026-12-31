@@ -8094,38 +8094,6 @@
       "import_dependencies": []
     },
     {
-      "module_id": "asia_pac_pack",
-      "module_label": "Regional Pack - Asia-Pacific",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_asia_pac_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Asia-Pacific",
-        "description": "Asia-Pacific construction standards: AIQS/Rawlinsons (AU), NATSPEC, Japanese sekkisan standards, Singapore BCA references, and multi-currency support (AUD/NZD/JPY/SGD).",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
       "module_id": "assemblies",
       "module_label": "Assemblies & Calculations",
       "module_category": "core",
@@ -40179,38 +40147,6 @@
         "teams",
         "variations"
       ]
-    },
-    {
-      "module_id": "china_pack",
-      "module_label": "Regional Pack - China",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_china_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - China",
-        "description": "Chinese construction standards: GB 50500 bill of quantities valuation, the GB 50854-50862 measurement family, national and provincial quotas, VAT (13/9/6/3%), CNY, and Chinese model contract forms.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
     },
     {
       "module_id": "claims_evidence",
@@ -73827,38 +73763,6 @@
         "contracts",
         "projects"
       ]
-    },
-    {
-      "module_id": "dach_pack",
-      "module_label": "Regional Pack - DACH (DE/AT/CH)",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_dach_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - DACH (DE/AT/CH)",
-        "description": "DACH construction standards: GAEB XML exchange formats, VOB/B contract terms, DIN 276 cost groups, HOAI fee schedules, MwSt, and Abschlagsrechnung templates.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
     },
     {
       "module_id": "daily_diary",
@@ -127958,38 +127862,6 @@
       ]
     },
     {
-      "module_id": "latam_pack",
-      "module_label": "Regional Pack - Latin America",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_latam_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Latin America",
-        "description": "Latin America construction standards: SINAPI (Brazil), NTDIF (Mexico), multi-currency support (BRL/MXN/ARS), and regional contract forms.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
       "module_id": "legal_entities",
       "module_label": "Legal Entities",
       "module_category": "core",
@@ -135475,119 +135347,6 @@
         "projects",
         "users"
       ]
-    },
-    {
-      "module_id": "mexico_pack",
-      "module_label": "Regional Pack - Mexico",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py",
-        "service.py"
-      ],
-      "manifest": {
-        "name": "oe_mexico_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Mexico",
-        "description": "Mexican construction standards: APU unit-price analysis (materiales, mano de obra, maquinaria, indirectos, financiamiento, utilidad and cargos adicionales) under the LOPSRM public-works law, IVA 16 percent with the 8 percent border region and IVA/ISR retenciones, CFDI 4.0 invoicing fields, social-housing bodies (INFONAVIT, FOVISSSTE, CONAVI), IMSS and NOM-031-STPS site safety, 32 states and MXN.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        },
-        {
-          "method": "GET",
-          "path": "/states/",
-          "handler": "list_states"
-        },
-        {
-          "method": "GET",
-          "path": "/apu/structure/",
-          "handler": "apu_structure"
-        },
-        {
-          "method": "POST",
-          "path": "/apu/integrate/",
-          "handler": "apu_integrate",
-          "request_schema": "Decimal"
-        },
-        {
-          "method": "GET",
-          "path": "/tax/iva/",
-          "handler": "iva_reference"
-        },
-        {
-          "method": "GET",
-          "path": "/iva/calculate/",
-          "handler": "iva_calculate",
-          "request_schema": "Decimal"
-        },
-        {
-          "method": "POST",
-          "path": "/retenciones/calculate/",
-          "handler": "retenciones_calculate",
-          "request_schema": "Decimal"
-        },
-        {
-          "method": "GET",
-          "path": "/cfdi/",
-          "handler": "cfdi_reference"
-        },
-        {
-          "method": "GET",
-          "path": "/social-housing/",
-          "handler": "social_housing_reference"
-        },
-        {
-          "method": "GET",
-          "path": "/safety/",
-          "handler": "safety_reference"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
-      "module_id": "middle_east_pack",
-      "module_label": "Regional Pack - Middle East & GCC",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_middle_east_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Middle East & GCC",
-        "description": "Middle East / GCC construction standards: FIDIC contract forms, Islamic calendar references, Ramadan adjustments, GCC VAT rates, bilingual PDF support (Arabic + English).",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
     },
     {
       "module_id": "moc",
@@ -188286,98 +188045,6 @@
       ]
     },
     {
-      "module_id": "russia_pack",
-      "module_label": "Regional Pack - Russia & CIS",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_russia_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Russia & CIS",
-        "description": "Russian construction standards: GESN/FER/TER cost databases, NDS rates, and Russian contract templates.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
-      "module_id": "sa_pack",
-      "module_label": "Regional Pack - South Africa",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py",
-        "service.py"
-      ],
-      "manifest": {
-        "name": "oe_sa_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - South Africa",
-        "description": "South African construction standards: SANS 1200 civil works and ASAQS building measurement, CIDB contractor grading, PPPFA 80/20 and 90/10 preferential procurement scoring, National Treasury infrastructure delivery gates, ZAR and 15 percent VAT.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        },
-        {
-          "method": "GET",
-          "path": "/provinces/",
-          "handler": "list_provinces"
-        },
-        {
-          "method": "GET",
-          "path": "/cidb/grades/",
-          "handler": "cidb_grades"
-        },
-        {
-          "method": "GET",
-          "path": "/procurement/pppfa/",
-          "handler": "pppfa_reference"
-        },
-        {
-          "method": "POST",
-          "path": "/pppfa/score/",
-          "handler": "pppfa_score",
-          "request_schema": "Decimal"
-        },
-        {
-          "method": "GET",
-          "path": "/vat/calculate/",
-          "handler": "vat_calculate",
-          "request_schema": "Decimal"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
       "module_id": "safety",
       "module_label": "Safety Management",
       "module_category": "core",
@@ -228839,38 +228506,6 @@
       "import_dependencies": []
     },
     {
-      "module_id": "uk_pack",
-      "module_label": "Regional Pack - United Kingdom",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_uk_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - United Kingdom",
-        "description": "UK construction standards: JCT/NEC4 contract forms, NRM2 measurement rules, CIS tax deductions, Interim Valuations, VAT rates, and GBP.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
       "module_id": "uploads",
       "module_label": "Direct Uploads",
       "module_category": "core",
@@ -228924,126 +228559,6 @@
           ]
         }
       ],
-      "import_dependencies": []
-    },
-    {
-      "module_id": "us_ca_pack",
-      "module_label": "Regional Pack - California",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_us_ca_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - California",
-        "description": "California construction rules on top of the US pack: the district sales tax stack and the split between materials the contractor consumes and fixtures it sells, the state prevailing wage regime and its thresholds, the public and private retention caps, and the statutory payment and lien clocks.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [
-          "oe_us_pack"
-        ],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        },
-        {
-          "method": "GET",
-          "path": "/rules/",
-          "handler": "get_rules"
-        },
-        {
-          "method": "GET",
-          "path": "/rules/{topic}/",
-          "handler": "get_rules_for_topic"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
-      "module_id": "us_pack",
-      "module_label": "Regional Pack - United States",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_us_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - United States",
-        "description": "US construction standards: progress payment applications with a continuation sheet, CSI MasterFormat divisions, imperial units, USD, and state sales-tax examples.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        }
-      ],
-      "schemas": [],
-      "import_dependencies": []
-    },
-    {
-      "module_id": "us_tx_pack",
-      "module_label": "Regional Pack - Texas",
-      "module_category": "regional",
-      "files": [
-        "__init__.py",
-        "config.py",
-        "manifest.py",
-        "router.py"
-      ],
-      "manifest": {
-        "name": "oe_us_tx_pack",
-        "version": "1.0.0",
-        "display_name": "Regional Pack - Texas",
-        "description": "Texas construction rules on top of the US pack: how a lump sum contract and a separated contract split the sales tax on materials, the locally determined prevailing wage, the public works retainage caps and their contract-value threshold, and the statutory payment and lien clocks.",
-        "author": "OpenConstructionERP Core Team",
-        "category": "regional",
-        "depends": [
-          "oe_us_pack"
-        ],
-        "auto_install": false,
-        "enabled": true
-      },
-      "models": [],
-      "routes": [
-        {
-          "method": "GET",
-          "path": "/config/",
-          "handler": "get_config"
-        },
-        {
-          "method": "GET",
-          "path": "/rules/",
-          "handler": "get_rules"
-        },
-        {
-          "method": "GET",
-          "path": "/rules/{topic}/",
-          "handler": "get_rules_for_topic"
-        }
-      ],
-      "schemas": [],
       "import_dependencies": []
     },
     {
@@ -238976,7 +238491,6 @@
       "users"
     ],
     "architecture_map": [],
-    "asia_pac_pack": [],
     "assemblies": [
       "boq",
       "catalog",
@@ -239138,7 +238652,6 @@
       "teams",
       "variations"
     ],
-    "china_pack": [],
     "claims_evidence": [
       "change_intelligence",
       "changeorders",
@@ -239343,7 +238856,6 @@
       "projects",
       "users"
     ],
-    "dach_pack": [],
     "daily_diary": [
       "documents",
       "projects",
@@ -239665,7 +239177,6 @@
       "price_breakdown",
       "users"
     ],
-    "latam_pack": [],
     "legal_entities": [
       "projects"
     ],
@@ -239708,8 +239219,6 @@
       "projects",
       "users"
     ],
-    "mexico_pack": [],
-    "middle_east_pack": [],
     "moc": [
       "changeorders",
       "projects",
@@ -240044,8 +239553,6 @@
       "costmodel",
       "projects"
     ],
-    "russia_pack": [],
-    "sa_pack": [],
     "safety": [
       "notifications",
       "projects",
@@ -240197,15 +239704,7 @@
       "projects",
       "users"
     ],
-    "uk_pack": [],
     "uploads": [],
-    "us_ca_pack": [
-      "us_pack"
-    ],
-    "us_pack": [],
-    "us_tx_pack": [
-      "us_pack"
-    ],
     "users": [
       "boq"
     ],
@@ -240247,14 +239746,14 @@
     ]
   },
   "statistics": {
-    "backend_modules": 197,
-    "modules_with_manifests": 195,
+    "backend_modules": 185,
+    "modules_with_manifests": 183,
     "total_models": 629,
     "total_columns": 7262,
     "total_relationships": 236,
-    "total_routes": 3800,
+    "total_routes": 3770,
     "total_schemas": 3605,
-    "total_python_files": 2354,
+    "total_python_files": 2304,
     "frontend_features": 194,
     "frontend_ts_files": 3068,
     "frontend_backend_mapped": 172

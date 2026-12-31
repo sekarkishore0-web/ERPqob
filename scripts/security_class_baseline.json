@@ -1152,8 +1152,6 @@
     "backend/app/modules/teams/router.py::POST /{team_id}/visibility/",
     "backend/app/modules/teams/router.py::PUT /project/{project_id}/visibility/{entity_type}/{entity_id}",
     "backend/app/modules/teams/router.py::PUT /project/{project_id}/visibility/{entity_type}/{entity_id}/",
-    "backend/app/modules/us_ca_pack/router.py::GET /rules/{topic}/",
-    "backend/app/modules/us_tx_pack/router.py::GET /rules/{topic}/",
     "backend/app/modules/users/router.py::DELETE /me/api-keys/{key_id}",
     "backend/app/modules/users/router.py::DELETE /me/sessions/{sid}",
     "backend/app/modules/users/router.py::DELETE /me/sessions/{sid}/",
